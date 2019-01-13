@@ -1,3 +1,7 @@
+Zurück zur [[Startseite der Dokumentation über den Universalviewer]].
+
+***
+
 Diese Anleitung basiert auf der Dokumentation How-to install IIPImageServer on your Windows computer using Apache 2.2 in 11 easy steps! Da diese Anleitung aber schon aus dem Jahr 2008 stammt, muss man auch die Kommentare dazu bzw. die Readme-Dateien, die bei den zip-Dateien mitgeliefert werden, berücksichtigen.
 
 Installation von Apache
@@ -84,3 +88,6 @@ Die Datei iipsrv-1.0-win32.zip von der Seite Download-Seite des IIPImage Servers
 Nun sollte man eine Webseite sehen, auf der die Version des IIPImage Servers und ein Link zur Projekt-Homepage angezeigt werden.
 
 Log-Messages des IIPImage Servers werden in der Datei C:\Apache24\logs\IIPImageServer.log gespeichert. 
+
+***
+Zurück zur [[Startseite der Dokumentation über den Universalviewer]].
