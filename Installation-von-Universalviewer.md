@@ -1,3 +1,7 @@
+Zurück zur [[Startseite der Dokumentation über den Universalviewer]].
+
+***
+
 Für die Installation des Universalviewer bin ich [dieser Anleitung](https://github.com/UniversalViewer/universalviewer) gefolgt.
 
 * Node.js muss installiert werden. ([Download](https://nodejs.org/en/download/))
@@ -13,5 +17,8 @@ Nach der Installation muss der Universalviewer gestartet werden.
 * Server starten: `npm run server`
 
 Jetzt sollte man unter `http://localhost:4444/examples/index.html` eine Beispiel-Anwendung sehen, bei der man unterschiedliche Bücher ansehen kann.
+
+***
+Zurück zur [[Startseite der Dokumentation über den Universalviewer]].
 
 Eine Standard-Seite für den Universalviewer ist auf `http://localhost:4444/examples/uv/uv.html` zu finden. 
