@@ -4,22 +4,19 @@ Zurück zur [[Startseite der Dokumentation über den Universalviewer]].
 
 # Ein Testbild hosten
 
-Auf der IIPImage Server Seite kann man sich die Datei PalaisDuLouvre.tif herunterladen, die bereits das richtige Bildformat aufweist.
+Auf der [IIPImage Server Seite](http://iipimage.sourceforge.net/documentation/images/#TIFF) kann man sich die Datei `PalaisDuLouvre.tif` herunterladen, die bereits das richtige Bildformat aufweist.
 
-    Im Verzeichnis C:\Apache24 habe ich einen Ordner img angelegt und dort die Datei PalaisDuLouvre.tif hineinkopiert.
-    Starten des Apache Servers.
-    Aufruf des Links
-    http://localhost:9090/fcgi-bin/iipsrv.fcgi?FIF=PalaisDuLouvre.tif&JTL=3
+* Im Verzeichnis `C:\Apache24` habe ich einen Ordner `img` angelegt und dort die Datei `PalaisDuLouvre.tif` hineinkopiert.
+* Starten des Apache Servers.
+* Aufruf des Links `http://localhost:9090/fcgi-bin/iipsrv.fcgi?FIF=PalaisDuLouvre.tif&JTL=3`
 
-Da wir in der Datei httpd-iipimage.conf im Verzeichnis C:\Apache24\conf\extra die Einstellung FcgidInitialEnv FILESYSTEM_PREFIX "c:/Apache24/img/" gesetzt wurde, muss beim Aufruf des Bilds nicht mehr der gesamte Pfad zum Bild verwendet werden, sondern nur mehr der Bildname.
+Da in der Datei `httpd-iipimage.conf` im Verzeichnis `C:\Apache24\conf\extra` die Einstellung `FcgidInitialEnv FILESYSTEM_PREFIX "c:/Apache24/img/"` gesetzt wurde, muss beim Aufruf des Bilds nicht mehr der gesamte Pfad zum Bild verwendet werden, sondern nur mehr der Bildname.
 
 Folgende Fehler sind mir dabei untergekommen:
 
-    Es wird ein ungültiger Pfad verwendet:
-    http://localhost:9090/fcgi-bin/iipsrv.fcgi?FIF=c:\PalaisDuLouvre.tif&JTL=3
+* Es wird ein ungültiger Pfad verwendet: `http://localhost:9090/fcgi-bin/iipsrv.fcgi?FIF=c:\PalaisDuLouvre.tif&JTL=3`
     Fehlermeldung: c:/Apache24/img/c:\PalaisDuLouvre.tif is not a regular file and no glob support enabled
-    Es wurde kein Tile spezifiziert:
-    http://localhost:9090/fcgi-bin/iipsrv.fcgi?FIF=PalaisDuLouvre.tif
+* Es wurde kein Tile spezifiziert: `http://localhost:9090/fcgi-bin/iipsrv.fcgi?FIF=PalaisDuLouvre.tif`
     Es wird keine Seite angezeigt.
 
 
