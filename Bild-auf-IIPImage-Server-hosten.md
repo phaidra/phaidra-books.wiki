@@ -27,27 +27,23 @@ Um ein beliebiges Bild auf den Server zu hosten, muss es in das richtige Format 
 
 Hier eine kurze Aufstellung von verworfenen Tools:
 
-    Mit GIMP kann man das gewünschte TIF-Format erstellen, allerdings habe ich eine Testdatei als Standard TIF abgespeichert und diese konnte vom Server nicht verarbeitet werden. Eine entsprechende Anleitung das richtige TIF-Format einzustellen, habe ich nicht gefunden.
-    Mit dem Befehl vips kann man eine Konversion des Bildes erstellen, allerdings ist dieser Befehl für Windows nicht so ohne weiteres verfügbar:
-        Die Library libtiff in cygwin ließ sich nicht installieren.
-        Die Library libvips ist zwar auf Github verfügbar, aber sie muss nach dem Download von libvips-master.zip erst gebaut werden.
+* Mit GIMP kann man das gewünschte TIF-Format erstellen, allerdings habe ich eine Testdatei als Standard TIF abgespeichert und diese konnte vom Server nicht verarbeitet werden. Eine entsprechende Anleitung das richtige TIF-Format einzustellen, habe ich nicht gefunden.
+* Mit dem Befehl vips kann man eine Konversion des Bildes erstellen, allerdings ist dieser Befehl für Windows nicht so ohne weiteres verfügbar:
+  * Die Library `libtiff` in cygwin ließ sich nicht installieren.
+  * Die Library `libvips` ist zwar auf [Github](https://github.com/libvips/libvips) verfügbar, aber sie muss nach dem Download von `libvips-master.zip` erst gebaut werden.
 
 Im Endeffekt habe ich ImageMagick installiert.
 
 Mit dem Befehl
-magick convert test.jpg -define tiff:tile-geometry=256x256 -compress jpeg ptif:test.tif
-konnte ich die Datei test.jpg in das richtige TIF-Format konvertieren.
+`magick convert test.jpg -define tiff:tile-geometry=256x256 -compress jpeg ptif:test.tif`
+konnte ich die Datei `test.jpg` in das richtige TIF-Format konvertieren.
 
-Nachdem ich die Datei test.tif in das Verzeichnis C:\Apache24\img kopiert habe konnte ich die Datei mit der URL http://localhost:9090/fcgi-bin/iipsrv.fcgi?FIF=test.tif&JTL=3 auf dem Server sehen.
+Nachdem ich die Datei `test.tif` in das Verzeichnis `C:\Apache24\img` kopiert habe, konnte ich die Datei mit der URL `http://localhost:9090/fcgi-bin/iipsrv.fcgi?FIF=test.tif&JTL=3` auf dem Server sehen.
 
 Allerdings haben sich beim Finden eines funktionierenden Links einige Fehlversuche eingeschlichen:
 
-    Aufruf eines ungültigen Tiles:
-    http://localhost:9090/fcgi-bin/iipsrv.fcgi?FIF=test.tif&JTL=2
-    Fehler: Asked for non-existent tile: 2
-    Aufruf einer ungültigen Bildauflösung:
-    http://localhost:9090/fcgi-bin/iipsrv.fcgi?FIF=test.tif&JTL=7
-    TPTImage :: Asked for non-existent resolution: 7
+* Aufruf eines ungültigen Tiles: `http://localhost:9090/fcgi-bin/iipsrv.fcgi?FIF=test.tif&JTL=2` - Fehler: Asked for non-existent tile: 2
+* Aufruf einer ungültigen Bildauflösung: `http://localhost:9090/fcgi-bin/iipsrv.fcgi?FIF=test.tif&JTL=7` - Fehler:     TPTImage :: Asked for non-existent resolution: 7
 
 Daraus ergab sich für mich die Frage, wie der Universalviewer, die richtigen Aufrufe an den IIPImage Server stellen soll. Die Lösung dafür ist, dass der IIPImage Server mit der URL http://localhost:9090/fcgi-bin/iipsrv.fcgi?IIIF=test.tif/info.json Informationen zu dem Bild im JSON-Format zur Verfügung stellt.
 
