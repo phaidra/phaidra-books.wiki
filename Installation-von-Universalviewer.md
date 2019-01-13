@@ -1,7 +1,7 @@
-Für die Installation des Universalviewer bin ich dieser Anleitung gefolgt.
+Für die Installation des Universalviewer bin ich [dieser Anleitung](https://github.com/UniversalViewer/universalviewer) gefolgt.
 
-* Node.js muss installiert werden. (Download)
-* Git installieren (Download)
+* Node.js muss installiert werden. ([Download](https://nodejs.org/en/download/))
+* Git installieren ([Download](https://git-scm.com/download/win))
 * Grunt installieren: 
 * In der Commandozeile `npm install -g grunt-cli` ausführen.
 * Das Universalviewer Repository und das Beispiel-Module klonen: In der Commandozeile `git clone https://github.com/UniversalViewer/universalviewer.git --recursive` ausführen.
