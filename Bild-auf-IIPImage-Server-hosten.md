@@ -45,24 +45,25 @@ Allerdings haben sich beim Finden eines funktionierenden Links einige Fehlversuc
 * Aufruf eines ungültigen Tiles: `http://localhost:9090/fcgi-bin/iipsrv.fcgi?FIF=test.tif&JTL=2` - Fehler: Asked for non-existent tile: 2
 * Aufruf einer ungültigen Bildauflösung: `http://localhost:9090/fcgi-bin/iipsrv.fcgi?FIF=test.tif&JTL=7` - Fehler:     TPTImage :: Asked for non-existent resolution: 7
 
-Daraus ergab sich für mich die Frage, wie der Universalviewer, die richtigen Aufrufe an den IIPImage Server stellen soll. Die Lösung dafür ist, dass der IIPImage Server mit der URL http://localhost:9090/fcgi-bin/iipsrv.fcgi?IIIF=test.tif/info.json Informationen zu dem Bild im JSON-Format zur Verfügung stellt.
+Daraus ergab sich für mich die Frage, wie der Universalviewer, die richtigen Aufrufe an den IIPImage Server stellen soll. Die Lösung dafür ist, dass der IIPImage Server mit der URL `http://localhost:9090/fcgi-bin/iipsrv.fcgi?IIIF=test.tif/info.json` Informationen zu dem Bild im JSON-Format zur Verfügung stellt.
 
 # IIPImage Server URL Parameters
 
-Auf dieser Seite habe ich mehr Informationen über die URL Parameter des IIPImage Servers gefunden. Darunter auch folgende Tabelle:
+Auf [dieser Seite](http://iipimage.sourceforge.net/documentation/protocol/) habe ich mehr Informationen über die URL Parameter des IIPImage Servers gefunden. Darunter auch folgende Tabelle:
 
-FIF	Image path [FIF=/path/image.tif]
-JTL	Return a tile in JPEG format with index n at resolution level r [JTL=r,n]
-CVT	Export the full image or a region (only JPEG format currently supported) [CVT=jpeg]
-WID	Requested export image width in pixels for CVT requests [WID=w]
-HEI	Requested export image height in pixels for CVT requests [HEI=h]
-RGN	Define a region of interest starting at relative coordinates x,y with width w and height h. All values should be in ratios 0-1.0 [RGN=x,y,w,h]
-CNT	Contrast – multiplication of pixel values by factor [CNT=c]
-ROT	Rotate (and flip) image by given number of degrees. Only 90, 180 and 270 supported [ROT=r]. If angle is prefixed by an exclamation mark !, the image is flipped horizontally before rotation (ex: ROT=!90). Vertical flipping can be achieved by combining horizontal flipping and 180° rotation. (iipsrv version 1.0 and later)
-GAM	Apply gamma correction [GAM=g] (iipsrv version 1.0 and later)
-SHD	Simulated hill-shading for image normal data. The argument is the angle of incidence of the light source in the horizontal plane (from 12 o’clock) comma-separated with the vertical angle of incidence with 0 representing a horizontal direction and -1 vertically downwards.
-CMP	Generate colormap using one of the standard colormap schemes (GREY, JET, COLD, HOT, RED, GREEN and BLUE). [CMP=s] (iipsrv version 1.0 and later)
-PFL	Export profile at resolution r from position x1,y1 to x2, y2. Only horizontal or vertical profiles are currently supported [PFL=r:x1,y1-x2,y2]. (iipsrv version 1.0 and later)
+* **FIF:** Image path [FIF=/path/image.tif]
+* **JTL:** Return a tile in JPEG format with index n at resolution level r [JTL=r,n]
+* **CVT:** Export the full image or a region (only JPEG format currently supported) [CVT=jpeg]
+* **WID:** Requested export image width in pixels for CVT requests [WID=w]
+* **HEI:** Requested export image height in pixels for CVT requests [HEI=h]
+* **RGN:** Define a region of interest starting at relative coordinates x,y with width w and height h. All values should be in ratios 0-1.0 [RGN=x,y,w,h]
+* **CNT:** Contrast – multiplication of pixel values by factor [CNT=c]
+* **ROT:** Rotate (and flip) image by given number of degrees. Only 90, 180 and 270 supported [ROT=r]. If angle is prefixed by an exclamation mark !, the image is flipped horizontally before rotation (ex: ROT=!90). Vertical flipping can be achieved by combining horizontal flipping and 180° rotation. (iipsrv version 1.0 and later)
+* **GAM:** Apply gamma correction [GAM=g] (iipsrv version 1.0 and later)
+* **SHD:** Simulated hill-shading for image normal data. The argument is the angle of incidence of the light source in the horizontal plane (from 12 o’clock) comma-separated with the vertical angle of incidence with 0 representing a horizontal direction and -1 vertically downwards.
+* **CMP:** Generate colormap using one of the standard colormap schemes (GREY, JET, COLD, HOT, RED, GREEN and BLUE). [CMP=s] (iipsrv version 1.0 and later)
+* **PFL:** Export profile at resolution r from position x1,y1 to x2, y2. Only horizontal or vertical profiles are currently supported [PFL=r:x1,y1-x2,y2]. (iipsrv version 1.0 and later)
+
 Folgende Links zeigen ein paar Beispiele für die Anwendung dieser URL-Parameter. (Vorallem nach einem Neustart des Servers war es bei Firefox öfters notwendig den Cache zu leeren, damit die richtige Anzeige funktionierte.)
 
 * `http://localhost:9090/fcgi-bin/iipsrv.fcgi?FIF=test.tif&WID=400&CVT=jpeg` 
