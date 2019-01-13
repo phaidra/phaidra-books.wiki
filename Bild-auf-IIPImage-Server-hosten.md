@@ -1,3 +1,7 @@
+Zurück zur [[Startseite der Dokumentation über den Universalviewer]].
+
+***
+
 # Ein Testbild hosten
 
 Auf der IIPImage Server Seite kann man sich die Datei PalaisDuLouvre.tif herunterladen, die bereits das richtige Bildformat aufweist.
@@ -68,9 +72,14 @@ CMP	Generate colormap using one of the standard colormap schemes (GREY, JET, COL
 PFL	Export profile at resolution r from position x1,y1 to x2, y2. Only horizontal or vertical profiles are currently supported [PFL=r:x1,y1-x2,y2]. (iipsrv version 1.0 and later)
 Folgende Links zeigen ein paar Beispiele für die Anwendung dieser URL-Parameter. (Vorallem nach einem Neustart des Servers war es bei Firefox öfters notwendig den Cache zu leeren, damit die richtige Anzeige funktionierte.)
 
-    http://localhost:9090/fcgi-bin/iipsrv.fcgi?FIF=test.tif&WID=400&CVT=jpeg
-    Das Bild wird im JPG-Format mit einer Breite von 400 Pixel angezeigt.
-    http://localhost:9090/fcgi-bin/iipsrv.fcgi?FIF=test.tif&JTL=3,4
-    Vom Bild wird in der Auflösungs-Stufe 3 der 4. Teil angezeigt.
-    http://localhost:9090/fcgi-bin/iipsrv.fcgi?FIF=test.tif&WID=400&RGN=0.25,0.25,0.5,0.5&CVT=jpeg
-    Eine bestimmte Region des Bilds wird im JPG-Format mit einer Breite von 400 Pixeln angezeigt.
+* `http://localhost:9090/fcgi-bin/iipsrv.fcgi?FIF=test.tif&WID=400&CVT=jpeg` 
+Das Bild wird im JPG-Format mit einer Breite von 400 Pixel angezeigt.
+
+* `http://localhost:9090/fcgi-bin/iipsrv.fcgi?FIF=test.tif&JTL=3,4` 
+Vom Bild wird in der Auflösungs-Stufe 3 der 4. Teil angezeigt.
+
+* `http://localhost:9090/fcgi-bin/iipsrv.fcgi?FIF=test.tif&WID=400&RGN=0.25,0.25,0.5,0.5&CVT=jpeg` Eine bestimmte Region des Bilds wird im JPG-Format mit einer Breite von 400 Pixeln angezeigt.
+
+***
+Zurück zur [[Startseite der Dokumentation über den Universalviewer]].
+
