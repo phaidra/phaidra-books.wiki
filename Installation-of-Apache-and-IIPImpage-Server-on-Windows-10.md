@@ -34,11 +34,11 @@ For the installation the file `mod_fcgid-2.3.9-win32-VC15.zip` has been download
 
 # Installation von IIPImage Server
 
-Die Datei `iipsrv-1.0-win32.zip` von der Seite [Download-Seite des IIPImage Servers](http://iipimage.sourceforge.net/download/) herunterladen.
+Download the file `iipsrv-1.0-win32.zip` from the [download page of the IIPImage server](http://iipimage.sourceforge.net/download/).
 
-* `iipsrv-1.0-win32.zip` entpacken.
-* Das entpackte Verzeichnis `fcgi-bin` muss in das Verzeichnis `C:\Apache24` kopiert werden.
-* Im Verzeichnis `C:\Apache24\conf\extra` die Datei `httpd-iipimage.conf` generieren und folgenden Inhalt reingeben:
+* Extract `iipsrv-1.0-win32.zip`
+* Copy the extracted directory `fcgi-bin` into the folder `C:\Apache24`
+* In the directory `C:\Apache24\conf\extra` the file `httpd-iipimage.conf` has to be created and the following content has to be saved in it: 
 ```
     # Settings for user home directories
     #
@@ -82,19 +82,19 @@ Die Datei `iipsrv-1.0-win32.zip` von der Seite [Download-Seite des IIPImage Serv
     FcgidMaxProcessesPerClass 1
 ```
 
-* Am Ende der Datei conf\httpd.conf folgenden Text hinzufügen: 
+* At the end of the file `conf\httpd.conf` the following lines need to be added: 
 ```
    <IfModule fcgid_module>
     # IIPImageServer configuration directory
     Include conf/extra/httpd-iipimage.conf
     </IfModule>
 ```
-* Apache neu starten, was etwas dauern kann.
-* Den Link `http://localhost:9090/fcgi-bin/iipsrv.fcgi` im Browser öffnen.
+* Restart the Apache server. 
+* Open the url `http://localhost:9090/fcgi-bin/iipsrv.fcgi` in your browser. 
 
-Nun sollte man eine Webseite sehen, auf der die Version des IIPImage Servers und ein Link zur Projekt-Homepage angezeigt werden.
+Now a website should be shown, on which the version of the IIPImage server and the link to the project homepage is shown.
 
-Log-Messages des IIPImage Servers werden in der Datei `C:\Apache24\logs\IIPImageServer.log` gespeichert. 
+Loggings of the IIPImage server are now written into the file `C:\Apache24\logs\IIPImageServer.log`. 
 
 ***
-Zurück zur [[Startseite der Dokumentation über den Universalviewer]].
+Back to [[Home]].
