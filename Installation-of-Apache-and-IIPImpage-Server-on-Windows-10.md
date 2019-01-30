@@ -17,20 +17,20 @@ To start the server perform the following steps:
 * Open the command line window and change the directory to `C:\Apache24\bin`. Finally execute `httpd.exe`
 * Open the url `http://localhost:9090` in your browser. 
 
-Im Browser sollte danach eine Seite mit "It works!" angezeigt werden. (Offensichtlich war daher laut der Readme-Datei des Apache Servers Visual C++ Redistributable for Visual Studio 2017 x86 auf meinem Rechner bereits installiert.)
+The browser should show now a page saying "It works!". (The package "Visual C++ Redistributable for Visual Studio 2017 x86" was already installed on my Windows 10 computer. The readme file of the Apache server mentions it as a prerequisite.)
 
 # Installation von mod_fcgid
 
-Für die Installation habe ich die Datei `mod_fcgid-2.3.9-win32-VC15.zip` von der [Apache Lounge](https://www.apachelounge.com/download/) heruntergeladen.
+For the installation the file `mod_fcgid-2.3.9-win32-VC15.zip` has been downloaded from [Apache Lounge](https://www.apachelounge.com/download/).
 
-* `mod_fcgid-2.3.9-win32-VC15.zip` entpacken.
-* Die Datei `mod_fcgid.so` in das Verzeichnis `C:\Apache24\modules` kopieren.
-* Am Ende der Datei `conf/httpd.conf` folgende Zeilen einfügen:
+* Extract `mod_fcgid-2.3.9-win32-VC15.zip`.
+* Copy the file `mod_fcgid.so` into the directory `C:\Apache24\modules`.
+* Add the following lines at the end of the file `conf/httpd.conf`:
 
     `#mod_fcgid`
 
     `LoadModule fcgid_module modules/mod_fcgid.so`
-* Apache Server neu starten.
+* Restart your Apache server. 
 
 # Installation von IIPImage Server
 
