@@ -1,4 +1,4 @@
-Zurück zur [[Startseite der Dokumentation über den Universalviewer]].
+Zurück zur [Startseite der Dokumentation über den Universalviewer](Home).
 
 ***
 
@@ -75,5 +75,5 @@ Vom Bild wird in der Auflösungs-Stufe 3 der 4. Teil angezeigt.
 * `http://localhost:9090/fcgi-bin/iipsrv.fcgi?FIF=test.tif&WID=400&RGN=0.25,0.25,0.5,0.5&CVT=jpeg` Eine bestimmte Region des Bilds wird im JPG-Format mit einer Breite von 400 Pixeln angezeigt.
 
 ***
-Zurück zur [[Startseite der Dokumentation über den Universalviewer]].
+Zurück zur [Startseite der Dokumentation über den Universalviewer](Home).
 
