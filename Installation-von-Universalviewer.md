@@ -1,4 +1,4 @@
-Zurück zur [[Startseite der Dokumentation über den Universalviewer]].
+Zurück zur [Startseite der Dokumentation über den Universalviewer](Home).
 
 ***
 
@@ -21,5 +21,5 @@ Jetzt sollte man unter `http://localhost:4444/examples/index.html` eine Beispiel
 Eine Standard-Seite für den Universalviewer ist auf `http://localhost:4444/examples/uv/uv.html` zu finden. 
 
 ***
-Zurück zur [[Startseite der Dokumentation über den Universalviewer]].
+Zurück zur [Startseite der Dokumentation über den Universalviewer](Home).
 
