@@ -1,4 +1,4 @@
-Zurück zur [[Startseite der Dokumentation über den Universalviewer]].
+Zurück zur [Startseite der Dokumentation über den Universalviewer](Home).
 
 ***
 
