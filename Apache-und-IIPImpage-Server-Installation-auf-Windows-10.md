@@ -97,4 +97,4 @@ Nun sollte man eine Webseite sehen, auf der die Version des IIPImage Servers und
 Log-Messages des IIPImage Servers werden in der Datei `C:\Apache24\logs\IIPImageServer.log` gespeichert. 
 
 ***
-Zurück zur [[Startseite der Dokumentation über den Universalviewer]].
+Zurück zur [Startseite der Dokumentation über den Universalviewer](Home).
