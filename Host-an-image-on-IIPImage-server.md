@@ -63,15 +63,15 @@ On [this page](http://iipimage.sourceforge.net/documentation/protocol/) I found 
 * **CMP:** Generate colormap using one of the standard colormap schemes (GREY, JET, COLD, HOT, RED, GREEN and BLUE). [CMP=s] (iipsrv version 1.0 and later)
 * **PFL:** Export profile at resolution r from position x1,y1 to x2, y2. Only horizontal or vertical profiles are currently supported [PFL=r:x1,y1-x2,y2]. (iipsrv version 1.0 and later)
 
-Folgende Links zeigen ein paar Beispiele für die Anwendung dieser URL-Parameter. (Vorallem nach einem Neustart des Servers war es bei Firefox öfters notwendig den Cache zu leeren, damit die richtige Anzeige funktionierte.)
+The following links show examples for the usage of the URL parameters. (It was helpful to clear the cache of my Firefox browser to see the correct result of the URL especially after changes made to the images that are hosted.) 
 
 * `http://localhost:9090/fcgi-bin/iipsrv.fcgi?FIF=test.tif&WID=400&CVT=jpeg` 
-Das Bild wird im JPG-Format mit einer Breite von 400 Pixel angezeigt.
+The image as JPG format and a width of 400 pixels. 
 
 * `http://localhost:9090/fcgi-bin/iipsrv.fcgi?FIF=test.tif&JTL=3,4` 
-Vom Bild wird in der Auflösungs-Stufe 3 der 4. Teil angezeigt.
+Tile 4 of the resolution level 3 of the image. 
 
-* `http://localhost:9090/fcgi-bin/iipsrv.fcgi?FIF=test.tif&WID=400&RGN=0.25,0.25,0.5,0.5&CVT=jpeg` Eine bestimmte Region des Bilds wird im JPG-Format mit einer Breite von 400 Pixeln angezeigt.
+* `http://localhost:9090/fcgi-bin/iipsrv.fcgi?FIF=test.tif&WID=400&RGN=0.25,0.25,0.5,0.5&CVT=jpeg` A specific region of the image as JPG format and a width of 400 pixels. 
 
 ***
 Back to [[home]].
