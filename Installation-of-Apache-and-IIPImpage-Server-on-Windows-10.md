@@ -19,7 +19,7 @@ To start the server perform the following steps:
 
 The browser should show now a page saying "It works!". (The package "Visual C++ Redistributable for Visual Studio 2017 x86" was already installed on my Windows 10 computer. The readme file of the Apache server mentions it as a prerequisite.)
 
-# Installation von mod_fcgid
+# Installation of mod_fcgid
 
 For the installation the file `mod_fcgid-2.3.9-win32-VC15.zip` has been downloaded from [Apache Lounge](https://www.apachelounge.com/download/).
 
@@ -32,7 +32,7 @@ For the installation the file `mod_fcgid-2.3.9-win32-VC15.zip` has been download
     `LoadModule fcgid_module modules/mod_fcgid.so`
 * Restart your Apache server. 
 
-# Installation von IIPImage Server
+# Installation of IIPImage Server
 
 Download the file `iipsrv-1.0-win32.zip` from the [download page of the IIPImage server](http://iipimage.sourceforge.net/download/).
 
