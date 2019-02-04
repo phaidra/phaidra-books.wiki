@@ -87,7 +87,7 @@ Die Datei `iipsrv-1.0-win32.zip` von der Seite [Download-Seite des IIPImage Serv
    <IfModule fcgid_module>
     # IIPImageServer configuration directory
     Include conf/extra/httpd-iipimage.conf
-    </IfModule>
+   </IfModule>
 ```
 * Apache neu starten, was etwas dauern kann.
 * Den Link `http://localhost:9090/fcgi-bin/iipsrv.fcgi` im Browser öffnen.
