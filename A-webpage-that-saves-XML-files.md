@@ -127,7 +127,9 @@ A short explanation of the code:
 * In the third line the `url` module is included, which allows an easy parsing of the url parameters. 
  
 * The command `url.parse` writes all url parameters into the variable `q`. The value of an url parameter requested by calling `q.&lt;parameter name&gt;`. 
-  ## Parse and modify the XML file
+  
+
+## Parse and modify the XML file
 
 In this section the source XML file is parsed, modified and then stored again as XML file as well as JSON file in the target folder. 
 
