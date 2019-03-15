@@ -2,7 +2,7 @@ Back to [[Home]].
 
 ***
 
-#Setting up a simple Node.js application
+# Setting up a simple Node.js application
 
  The following documentation was created based on <a href="https://www.tutorialspoint.com/nodejs/nodejs_environment_setup.htm" target="_blank">these instructions.</a> 
 
