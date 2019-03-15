@@ -14,7 +14,45 @@ Back to [[Home]].
 
  For this functionality we need access to the file system, which is realized by including the `fs` module. 
 
- The content of the file `main.js` is now as follows: ``` var http = require("http"); //http server var fs = require("fs"); //file system http.createServer(function (request, response) { // Send the HTTP header // HTTP Status: 200 : OK // Content Type: text/plain response.writeHead(200, {'Content-Type': 'text/plain'}); var strSourceFileName = "source/source.xml"; var strTargetFileName = "target/source.xml"; response.write("Try to copy file " + strSourceFileName + " to " + strTargetFileName + "\n"); try { var data = fs.readFileSync(strSourceFileName, function(err) { if (err) throw err; }); fs.writeFile(strTargetFileName, data, function(err) { if (err) throw err; }); response.end("File successfully copied!"); } catch (err) { console.log(err); response.end("[ERROR] " + err); } }).listen(8081); // Console will print the message console.log('Server running at http://127.0.0.1:8081/'); ```
+ The content of the file `main.js` is now as follows: 
+
+```javascript
+var http = require("http"); //http server
+var fs = require("fs"); //file system
+ 
+ 
+http.createServer(function (request, response) {
+   // Send the HTTP header
+   // HTTP Status: 200 : OK
+   // Content Type: text/plain
+   response.writeHead(200, {'Content-Type': 'text/plain'});
+ 
+   var strSourceFileName = "source/source.xml";
+   var strTargetFileName = "target/source.xml";
+   response.write("Try to copy file " + strSourceFileName + " to " + strTargetFileName + "\n");
+ 
+   try {
+     var data = fs.readFileSync(strSourceFileName, function(err) {
+       if (err) throw err;
+     });
+ 
+     fs.writeFile(strTargetFileName, data, function(err) {
+       if (err) throw err;
+     });
+     response.end("File successfully copied!");
+   }
+   catch (err) {
+     console.log(err);
+     response.end("[ERROR] " + err);
+   }
+ 
+ 
+ 
+}).listen(8081);
+ 
+// Console will print the message
+console.log('Server running at http://127.0.0.1:8081/');
+```
 
  
 
