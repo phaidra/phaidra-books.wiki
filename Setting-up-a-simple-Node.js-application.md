@@ -10,9 +10,11 @@ Back to [[Home]].
 * Install Node.js (<a href="https://nodejs.org/en/download/" target="_blank">Download</a>). 
  
 * Create a folder for your application and save in there the file `main.js` with the following content: 
- ```javascript 
-/* Hello, World! program in node.js */ console.log("Hello, World!") 
-'''
+ 
+```javascript 
+/* Hello, World! program in node.js */ 
+console.log("Hello, World!") 
+```
  
 * Open your command line window or terminal and change the directory to the directory of your application. 
  
@@ -22,13 +24,30 @@ Back to [[Home]].
 
   
 * Change the content of main.js to the following code: 
- <pre class="brush: javascript; toolbar: false;"> var http = require("http"); http.createServer(function (request, response) { // Send the HTTP header // HTTP Status: 200 : OK // Content Type: text/plain response.writeHead(200, {'Content-Type': 'text/plain'}); // Send the response body as "Hello World" response.end('Hello World\n'); }).listen(8081); // Console will print the message console.log('Server running at http://127.0.0.1:8081/'); </pre> 
+```javascript
+var http = require("http");
+ 
+http.createServer(function (request, response) {
+   // Send the HTTP header
+   // HTTP Status: 200 : OK
+   // Content Type: text/plain
+   response.writeHead(200, {'Content-Type': 'text/plain'});
+ 
+   // Send the response body as "Hello World"
+   response.end('Hello World\n');
+}).listen(8081);
+ 
+// Console will print the message
+console.log('Server running at http://127.0.0.1:8081/');
+```
  
 * Execute the command `node main.js`
  This should prompt `Server running at http://127.0.0.1:8081/` in your terminal window. 
  
 * Open the url `http://127.0.0.1:8081/` in your browser. It should show a `Hello World` page. 
-  A short explanation of the code:  
+
+
+A short explanation of the code:  
 * In the first line the `http` module is included, which provides the functionality of the http server. 
  
 * Then a server is created that listens to the port 8081. 
