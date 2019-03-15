@@ -10,7 +10,9 @@ Back to [[Home]].
 * Install Node.js (<a href="https://nodejs.org/en/download/" target="_blank">Download</a>). 
  
 * Create a folder for your application and save in there the file `main.js` with the following content: 
- <pre class="brush: javascript; toolbar: false;"> /* Hello, World! program in node.js */ console.log("Hello, World!") </pre> 
+ ```javascript 
+/* Hello, World! program in node.js */ console.log("Hello, World!") 
+'''
  
 * Open your command line window or terminal and change the directory to the directory of your application. 
  
