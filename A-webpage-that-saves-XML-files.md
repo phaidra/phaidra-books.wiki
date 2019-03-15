@@ -66,15 +66,56 @@ console.log('Server running at http://127.0.0.1:8081/');
 * In the function of the server the content of the source file is stored in the variable `data`, by using the function `fs.readFileSync`, that blocks the execution of the code until the content of the file is read. 
  
 * The function `fs.writeFile` writes the content of the variable `data` to the specified target file asynchronously. This means that this I/O operation does not block the execution of the server. 
-  ## Parse and interpret the request
+  
+## Parse and interpret the request
 
- In the next step the request is parsed to determine the source file and the target file. 
+In the next step the request is parsed to determine the source file and the target file. 
 
- For this functionality we need access to the request parameters that are given in the url. This is realized by the `url` module. 
+For this functionality we need access to the request parameters that are given in the url. This is realized by the `url` module. 
 
- The content of the file `main.js` is now as follows: ``` var http = require("http"); //http server var fs = require("fs"); //file system var url = require("url"); //url helpers http.createServer(function (request, response) { // Send the HTTP header // HTTP Status: 200 : OK // Content Type: text/plain response.writeHead(200, {'Content-Type': 'text/plain'}); var q = url.parse(request.url, true).query; var strSourceFileName = "source/" + q.source; var strTargetFileName = "target/" + q.target; response.write("Try to copy file " + strSourceFileName + " to " + strTargetFileName + "\n"); try { var data = fs.readFileSync(strSourceFileName, function(err) { if (err) throw err; }); fs.writeFile(strTargetFileName, data, function(err) { if (err) throw err; }); response.end("File successfully copied!"); } catch (err) { console.log(err); response.write("Please make sure that the url parameters source and target are provided.\n"); response.end("[ERROR] " + err); } }).listen(8081); // Console will print the message console.log('Server running at http://127.0.0.1:8081/'); ```
+The content of the file `main.js` is now as follows: 
 
- After executing `node main.js` the page `http://127.0.0.1:8081/?source=source.xml&target=target.xml` can be opened in your browser. It should say: 
+```javascript 
+var http = require("http"); //http server
+var fs = require("fs"); //file system
+var url = require("url"); //url helpers
+ 
+ 
+http.createServer(function (request, response) {
+   // Send the HTTP header
+   // HTTP Status: 200 : OK
+   // Content Type: text/plain
+   response.writeHead(200, {'Content-Type': 'text/plain'});
+ 
+ 
+   var q = url.parse(request.url, true).query;
+   var strSourceFileName = "source/" + q.source;
+   var strTargetFileName = "target/" + q.target;
+ 
+   response.write("Try to copy file " + strSourceFileName + " to " + strTargetFileName + "\n");
+   try {
+     var data = fs.readFileSync(strSourceFileName, function(err) {
+       if (err) throw err;
+     });
+ 
+     fs.writeFile(strTargetFileName, data, function(err) {
+       if (err) throw err;
+     });
+     response.end("File successfully copied!");
+   }
+   catch (err) {
+     console.log(err);
+     response.write("Please make sure that the url parameters source and target are provided.\n");
+     response.end("[ERROR] " + err);
+   }
+ 
+}).listen(8081);
+ 
+// Console will print the message
+console.log('Server running at http://127.0.0.1:8081/');
+```
+
+After executing `node main.js` the page `http://127.0.0.1:8081/?source=source.xml&target=target.xml` can be opened in your browser. It should say: 
  ` Try to copy file source/source.xml to target/target.xml
  File successfully copied! ` 
 
