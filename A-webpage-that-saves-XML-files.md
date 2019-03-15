@@ -147,7 +147,21 @@ On Windows I faced the problem that the execution of the command `node main.js` 
 Finally we can modify the XML file `source.xml` with the following content: 
 
 ```xml
- &lt;?xml version="1.0" encoding="UTF-8"?> <topics> <topic> <name>Math</name> <description>Learn to calculate</description> </topic> <topic> <name>German</name> <description>Learn to read and write in German</description> </topic> <topic> <name>Geography</name> <description>Learn about countries</description> </topic> </topics> 
+<?xml version="1.0" encoding="UTF-8"?>
+<topics>
+  <topic>
+    <name>Math</name>
+    <description>Learn to calculate</description>
+  </topic>
+  <topic>
+    <name>German</name>
+    <description>Learn to read and write in German</description>
+  </topic>
+  <topic>
+    <name>Geography</name>
+    <description>Learn about countries</description>
+  </topic>
+</topics>
 ```
 
 The file `main.js` has to be modified to this content: 
@@ -226,13 +240,6 @@ http.createServer(function (request, response) {
      response.write("Please make sure that the url parameters source and target are provided.\n");
      response.end("[ERROR] " + err);
    }
- 
- 
- 
- 
- 
- 
- 
 }).listen(8081);
  
 // Console will print the message
@@ -243,12 +250,49 @@ By executing `node main.js` and calling the url `http://127.0.0.1:8081/?source=s
 
  The topic elements of the `target.xml` got a number in front of the name. It finally has the following content: 
 ```xml 
-&lt;?xml version="1.0" encoding="UTF-8" standalone="yes"?> <topics> <topic> <name>1. Math</name> <description>Learn to calculate</description> </topic> <topic> <name>2. German</name> <description>Learn to read and write in German</description> </topic> <topic> <name>3. Geography</name> <description>Learn about countries</description> </topic> </topics> 
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<topics>
+  <topic>
+    <name>1. Math</name>
+    <description>Learn to calculate</description>
+  </topic>
+  <topic>
+    <name>2. German</name>
+    <description>Learn to read and write in German</description>
+  </topic>
+  <topic>
+    <name>3. Geography</name>
+    <description>Learn about countries</description>
+  </topic>
+</topics>
 ```
 
 The json file `target.xml.json` has the following content: 
 ```json 
-{ "topics": { "topic": [ { "name": "1. Math", "description": [ "Learn to calculate" ] }, { "name": "2. German", "description": [ "Learn to read and write in German" ] }, { "name": "3. Geography", "description": [ "Learn about countries" ] } ] } } 
+{
+        "topics": {
+          "topic": [
+            {
+              "name": "1. Math",
+              "description": [
+                "Learn to calculate"
+              ]
+            },
+            {
+              "name": "2. German",
+              "description": [
+                "Learn to read and write in German"
+              ]
+            },
+            {
+              "name": "3. Geography",
+              "description": [
+                "Learn about countries"
+              ]
+            }
+          ]
+        }
+      }
 ```
 
 A short explanation of the code:  
