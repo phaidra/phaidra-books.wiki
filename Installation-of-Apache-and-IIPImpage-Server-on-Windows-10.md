@@ -40,47 +40,54 @@ Download the file `iipsrv-1.0-win32.zip` from the [download page of the IIPImage
 * Copy the extracted directory `fcgi-bin` into the folder `C:\Apache24`
 * In the directory `C:\Apache24\conf\extra` the file `httpd-iipimage.conf` has to be created and the following content has to be saved in it: 
 ```
-    # Settings for user home directories
-    #
-    # Required module: mod_fcgid
-    # Create a directory for the iipsrv binary
-    ScriptAlias /fcgi-bin/ "C:/Apache24/fcgi-bin/"
-    # Set the options on that directory
-    <directory "C:/Apache24/fcgi-bin">
-    AllowOverride None
-    Options None
-    Require all granted
-    # Set the module handler
-    AddHandler fcgid-script .fcgi
-    </directory>
-    # Set our environment variables for the IIP server
-    #Logging is OFF
-    #DefaultInitEnv VERBOSITY "0"
-    #full logging
-    #DefaultInitEnv VERBOSITY "10"
-    #DefaultInitEnv LOGFILE "C:/Apache24/logs/IIPImageServer.log"
-    #DefaultInitEnv MAX_IMAGE_CACHE_SIZE "10"
-    #DefaultInitEnv JPEG_QUALITY "50"
-    #DefaultInitEnv MAX_CVT "3000"
-    #DefaultInitEnv FILESYSTEM_PREFIX "c:/Apache24/img/"
+# Settings for user home directories
+            #
+            # Required module: mod_fcgid
+            # Create a directory for the iipsrv binary
+            ScriptAlias /fcgi-bin/ "C:/Apache24/fcgi-bin/"
+            # Set the options on that directory
+            <directory "C:/Apache24/fcgi-bin">
+            Header set Access-Control-Allow-Origin "*"
+              AllowOverride None
+              Options None
+              Require all granted
+              # Set the module handler
+              AddHandler fcgid-script .fcgi
+            </directory>
+            # Set our environment variables for the IIP server
+            #Logging is OFF
+            #DefaultInitEnv VERBOSITY "0"
+            #full logging
+            #DefaultInitEnv VERBOSITY "10"
+            #DefaultInitEnv LOGFILE "C:/Apache24/logs/IIPImageServer.log"
+            #DefaultInitEnv MAX_IMAGE_CACHE_SIZE "10"
+            #DefaultInitEnv JPEG_QUALITY "50"
+            #DefaultInitEnv MAX_CVT "3000"
+            #DefaultInitEnv FILESYSTEM_PREFIX "c:/Apache24/img/"
 
-    FcgidInitialEnv VERBOSITY "10"
-    FcgidInitialEnv LOGFILE "C:/Apache24/logs/IIPImageServer.log"
-    FcgidInitialEnv MAX_IMAGE_CACHE_SIZE "10"
-    FcgidInitialEnv JPEG_QUALITY "50"
-    FcgidInitialEnv MAX_CVT "3000"
-    FcgidInitialEnv FILESYSTEM_PREFIX "c:/Apache24/img/"
-
-
-    # Define the idle timeout as unlimited and the number of processes we want
-    #IdleTimeout -1
+            FcgidInitialEnv VERBOSITY "10"
+            FcgidInitialEnv LOGFILE "C:/Apache24/logs/IIPImageServer.log"
+            FcgidInitialEnv MAX_IMAGE_CACHE_SIZE "10"
+            FcgidInitialEnv JPEG_QUALITY "50"
+            FcgidInitialEnv MAX_CVT "3000"
+            FcgidInitialEnv FILESYSTEM_PREFIX "c:/Apache24/img/"
 
 
-    # Define the idle timeout as unlimited and the number of
-    # processes we want
-    FcgidIdleTimeout 0
-    FcgidMaxProcessesPerClass 1
+            # Define the idle timeout as unlimited and the number of processes we want
+            #IdleTimeout -1
+
+
+            # Define the idle timeout as unlimited and the number of
+            # processes we want
+            FcgidIdleTimeout 0
+            FcgidMaxProcessesPerClass 1
 ```
+
+* In the file `conf\httpd.conf` underneath the line
+'<Directory "${SRVROOT}/htdocs">'
+the following line needs to be added:
+'Header set Access-Control-Allow-Origin "*"'
+for the case that manifest.json files should be hosted in the htdocs directory of your Apache server. Otherwise a Cross origin request might get blocked and the Universalviewer cannot show any content. 
 
 * At the end of the file `conf\httpd.conf` the following lines need to be added: 
 ```
