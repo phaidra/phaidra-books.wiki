@@ -40,49 +40,54 @@ Die Datei `iipsrv-1.0-win32.zip` von der Seite [Download-Seite des IIPImage Serv
 * Das entpackte Verzeichnis `fcgi-bin` muss in das Verzeichnis `C:\Apache24` kopiert werden.
 * Im Verzeichnis `C:\Apache24\conf\extra` die Datei `httpd-iipimage.conf` generieren und folgenden Inhalt reingeben:
 ```
-    # Settings for user home directories
-    #
-    # Required module: mod_fcgid
-    # Create a directory for the iipsrv binary
-    ScriptAlias /fcgi-bin/ "C:/Apache24/fcgi-bin/"
-    # Set the options on that directory
-    <directory "C:/Apache24/fcgi-bin">
-    AllowOverride None
-    Options None
-    Require all granted
-    # Set the module handler
-    AddHandler fcgid-script .fcgi
-    </directory>
-    # Set our environment variables for the IIP server
-    #Logging is OFF
-    #DefaultInitEnv VERBOSITY "0"
-    #full logging
-    #DefaultInitEnv VERBOSITY "10"
-    #DefaultInitEnv LOGFILE "C:/Apache24/logs/IIPImageServer.log"
-    #DefaultInitEnv MAX_IMAGE_CACHE_SIZE "10"
-    #DefaultInitEnv JPEG_QUALITY "50"
-    #DefaultInitEnv MAX_CVT "3000"
-    #DefaultInitEnv FILESYSTEM_PREFIX "c:/Apache24/img/"
+            # Settings for user home directories
+            #
+            # Required module: mod_fcgid
+            # Create a directory for the iipsrv binary
+            ScriptAlias /fcgi-bin/ "C:/Apache24/fcgi-bin/"
+            # Set the options on that directory
+            <directory "C:/Apache24/fcgi-bin">
+            Header set Access-Control-Allow-Origin "*"
+              AllowOverride None
+              Options None
+              Require all granted
+              # Set the module handler
+              AddHandler fcgid-script .fcgi
+            </directory>
+            # Set our environment variables for the IIP server
+            #Logging is OFF
+            #DefaultInitEnv VERBOSITY "0"
+            #full logging
+            #DefaultInitEnv VERBOSITY "10"
+            #DefaultInitEnv LOGFILE "C:/Apache24/logs/IIPImageServer.log"
+            #DefaultInitEnv MAX_IMAGE_CACHE_SIZE "10"
+            #DefaultInitEnv JPEG_QUALITY "50"
+            #DefaultInitEnv MAX_CVT "3000"
+            #DefaultInitEnv FILESYSTEM_PREFIX "c:/Apache24/img/"
 
-    FcgidInitialEnv VERBOSITY "10"
-    FcgidInitialEnv LOGFILE "C:/Apache24/logs/IIPImageServer.log"
-    FcgidInitialEnv MAX_IMAGE_CACHE_SIZE "10"
-    FcgidInitialEnv JPEG_QUALITY "50"
-    FcgidInitialEnv MAX_CVT "3000"
-    FcgidInitialEnv FILESYSTEM_PREFIX "c:/Apache24/img/"
-
-
-    # Define the idle timeout as unlimited and the number of processes we want
-    #IdleTimeout -1
+            FcgidInitialEnv VERBOSITY "10"
+            FcgidInitialEnv LOGFILE "C:/Apache24/logs/IIPImageServer.log"
+            FcgidInitialEnv MAX_IMAGE_CACHE_SIZE "10"
+            FcgidInitialEnv JPEG_QUALITY "50"
+            FcgidInitialEnv MAX_CVT "3000"
+            FcgidInitialEnv FILESYSTEM_PREFIX "c:/Apache24/img/"
 
 
-    # Define the idle timeout as unlimited and the number of
-    # processes we want
-    FcgidIdleTimeout 0
-    FcgidMaxProcessesPerClass 1
+            # Define the idle timeout as unlimited and the number of processes we want
+            #IdleTimeout -1
+
+
+            # Define the idle timeout as unlimited and the number of
+            # processes we want
+            FcgidIdleTimeout 0
+            FcgidMaxProcessesPerClass 1
 ```
 
-* Am Ende der Datei conf\httpd.conf folgenden Text hinzufügen: 
+* In der Datei `conf\httpd.conf` muss unter der Zeile `<Directory "${SRVROOT}/htdocs">` folgende Zeile eingefügt werden:
+`Header set Access-Control-Allow-Origin "*"`
+Dies ist notwendig für den Fall dass `manifest.json` Dateien im Verzeichnis `htdocs` des Apache servers gehostet werden. Andernfalls kommt es zu Fehlern in der Anzeige beim Universalviewer aufgrund von blockierten Cross origin requests.
+
+* Am Ende der Datei `conf\httpd.conf` folgenden Text hinzufügen: 
 ```
    <IfModule fcgid_module>
     # IIPImageServer configuration directory
