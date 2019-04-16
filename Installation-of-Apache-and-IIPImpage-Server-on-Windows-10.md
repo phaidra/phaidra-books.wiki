@@ -87,7 +87,7 @@ Download the file `iipsrv-1.0-win32.zip` from the [download page of the IIPImage
 `<Directory "${SRVROOT}/htdocs">`
 the following line needs to be added:
 `Header set Access-Control-Allow-Origin "*"`
-for the case that manifest.json files should be hosted in the htdocs directory of your Apache server. Otherwise a Cross origin request might get blocked and the Universalviewer cannot show any content. 
+This is for the case that `manifest.json` files are hosted in the `htdocs` directory of your Apache server. Otherwise a Cross origin request might get blocked and the Universalviewer cannot show any content. 
 
 * At the end of the file `conf\httpd.conf` the following lines need to be added: 
 ```
