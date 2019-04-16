@@ -40,7 +40,7 @@ Download the file `iipsrv-1.0-win32.zip` from the [download page of the IIPImage
 * Copy the extracted directory `fcgi-bin` into the folder `C:\Apache24`
 * In the directory `C:\Apache24\conf\extra` the file `httpd-iipimage.conf` has to be created and the following content has to be saved in it: 
 ```
-# Settings for user home directories
+            # Settings for user home directories
             #
             # Required module: mod_fcgid
             # Create a directory for the iipsrv binary
@@ -84,9 +84,9 @@ Download the file `iipsrv-1.0-win32.zip` from the [download page of the IIPImage
 ```
 
 * In the file `conf\httpd.conf` underneath the line
-'<Directory "${SRVROOT}/htdocs">'
+`<Directory "${SRVROOT}/htdocs">`
 the following line needs to be added:
-'Header set Access-Control-Allow-Origin "*"'
+`Header set Access-Control-Allow-Origin "*"`
 for the case that manifest.json files should be hosted in the htdocs directory of your Apache server. Otherwise a Cross origin request might get blocked and the Universalviewer cannot show any content. 
 
 * At the end of the file `conf\httpd.conf` the following lines need to be added: 
