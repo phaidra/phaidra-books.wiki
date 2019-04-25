@@ -11,6 +11,7 @@
 * [[Installation of Apache and IIPImpage Server on Windows 10]]
 * [[Host an image on IIPImage server]]
 * [[Installation of Universalviewer]]
+* [[Create an own manifest.json]]
 
 # Node.js (English)
 
