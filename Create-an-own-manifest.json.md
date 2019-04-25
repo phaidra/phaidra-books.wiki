@@ -4,29 +4,30 @@ Back to [[Home]].
 
 # Create an own manifest.json
 
-To create an own manifest the java project<a href="https://github.com/HuygensING/iiif-presentation-api" target="_blank">iiif-presentation-api</a>was downloaded.
+To create an own manifest the java project <a href="https://github.com/HuygensING/iiif-presentation-api" target="_blank">iiif-presentation-api</a> was downloaded.
 
 To get it running, the following steps were performed: 
 * <a href="https://maven.apache.org/" target="_blank">Maven</a> was installed into the directory `C:\mvn`. 
  
 * The project was compiled with the following commands in the directory in which `iiif-presentation-api` was extracted:
- ` set JAVA_HOME=C:\Program Files\Java\jdk1.8.0_152\
- "C:\mvn\bin\mvn" clean install
- ` 
+ ``` 
+set JAVA_HOME=C:\Program Files\Java\jdk1.8.0_152\
+"C:\mvn\bin\mvn" clean install
+ ``` 
  
-* The comipilation created the file `iiif-presentation-frontend-impl-commandline-0-SNAPSHOT-jar-with-dependencies.jar`. This file was copied into a new directory where the following command was executed:
- `java -cp iiif-presentation-frontend-impl-commandline-0-SNAPSHOT-jar-with-dependencies.jar de.digitalcollections.iiif.presentation.frontend.impl.commandline.v2_0_0.ManifestGenerator -d C:\Apache24\img -o manifest.json -u http://localhost:9090/ -x tif` 
+* The compilation created the file `iiif-presentation-frontend-impl-commandline-0-SNAPSHOT-jar-with-dependencies.jar`. This file was copied into a new directory where the following command was executed:
+ ```java -cp iiif-presentation-frontend-impl-commandline-0-SNAPSHOT-jar-with-dependencies.jar de.digitalcollections.iiif.presentation.frontend.impl.commandline.v2_0_0.ManifestGenerator -d C:\Apache24\img -o manifest.json -u http://localhost:9090/ -x tif ``` 
 
- A short description of the parameters:  
-* Absolute path to the directory with the images: `-d C:\Apache24\img` 
- 
-* Output file: `-o manifest.json` 
- 
-* Prefix for the path where the files are hosted: `-u http://localhost:9090/` 
- 
-* Filetype filter: `-x tif` 
+A short description of the parameters:  
+ * Absolute path to the directory with the images: `-d C:\Apache24\img` 
+ * Output file: `-o manifest.json` 
+ * Prefix for the path where the files are hosted: `-u http://localhost:9090/` 
+ * Filetype filter: `-x tif` 
   
-As output the following json file has been created:```{"label" : "Manifest for img","sequences" : [ {"canvases" : [ {"height" : 828,"images" : [ { "motivation" : "sc:painting", "on" : "http://localhost:9090/img/canvas/canvas-1", "resource" : { "service" : { "profile" : "http://iiif.io/api/image/2/level1.json", "@context" : "http://iiif.io/api/image/2/context.json", "@id" : "http://localhost:9090/img/PalaisDuLouvre.tif?" }, "height" : 828, "width" : 4000, "@id" : "http://localhost:9090/img/PalaisDuLouvre.tif", "@type" : "dctypes:Image" }, "@type" : "oa:Annotation"} ],"label" : "p-1","width" : 4000,"@type" : "sc:Canvas","@id" : "http://localhost:9090/img/canvas/canvas-1"}, {"height" : 2723,"images" : [ { "motivation" : "sc:painting", "on" : "http://localhost:9090/img/canvas/canvas-2", "resource" : { "service" : { "profile" : "http://iiif.io/api/image/2/level1.json", "@context" : "http://iiif.io/api/image/2/context.json", "@id" : "http://localhost:9090/img/test.tif?" }, "height" : 2723, "width" : 2037, "@id" : "http://localhost:9090/img/test.tif", "@type" : "dctypes:Image" }, "@type" : "oa:Annotation"} ],"label" : "p-2","width" : 2037,"@type" : "sc:Canvas","@id" : "http://localhost:9090/img/canvas/canvas-2"} ],"label" : "Current page order","@type" : "sc:Sequence","@id" : "http://localhost:9090/img/sequence/normal"} ],"@type" : "sc:Manifest","@id" : "http://localhost:9090/img/manifest.json","@context" : "http://iiif.io/api/presentation/2/context.json"}```
+As output the following json file has been created:
+```
+{"label" : "Manifest for img","sequences" : [ {"canvases" : [ {"height" : 828,"images" : [ { "motivation" : "sc:painting", "on" : "http://localhost:9090/img/canvas/canvas-1", "resource" : { "service" : { "profile" : "http://iiif.io/api/image/2/level1.json", "@context" : "http://iiif.io/api/image/2/context.json", "@id" : "http://localhost:9090/img/PalaisDuLouvre.tif?" }, "height" : 828, "width" : 4000, "@id" : "http://localhost:9090/img/PalaisDuLouvre.tif", "@type" : "dctypes:Image" }, "@type" : "oa:Annotation"} ],"label" : "p-1","width" : 4000,"@type" : "sc:Canvas","@id" : "http://localhost:9090/img/canvas/canvas-1"}, {"height" : 2723,"images" : [ { "motivation" : "sc:painting", "on" : "http://localhost:9090/img/canvas/canvas-2", "resource" : { "service" : { "profile" : "http://iiif.io/api/image/2/level1.json", "@context" : "http://iiif.io/api/image/2/context.json", "@id" : "http://localhost:9090/img/test.tif?" }, "height" : 2723, "width" : 2037, "@id" : "http://localhost:9090/img/test.tif", "@type" : "dctypes:Image" }, "@type" : "oa:Annotation"} ],"label" : "p-2","width" : 2037,"@type" : "sc:Canvas","@id" : "http://localhost:9090/img/canvas/canvas-2"} ],"label" : "Current page order","@type" : "sc:Sequence","@id" : "http://localhost:9090/img/sequence/normal"} ],"@type" : "sc:Manifest","@id" : "http://localhost:9090/img/manifest.json","@context" : "http://iiif.io/api/presentation/2/context.json"}
+```
 
 As there were two TIF files in the specified directory a file with two image references (`test.tif` and `PalaisDuLouvre.tif`) has been generated. For simplicity and to make it easier to get it running,the json content was reduced to serve only the image `test.tif`. Additionally the following replacements were made:
 *The link to the manifest `http://localhost:9090/img/manifest.json` was replaced by the real link thatwas finally used: `http://localhost:9090/manifests/manifest.json`
