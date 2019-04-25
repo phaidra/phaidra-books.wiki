@@ -25,19 +25,110 @@ A short description of the parameters:
  * Filetype filter: `-x tif` 
   
 As output the following json file has been created:
-```
-{"label" : "Manifest for img","sequences" : [ {"canvases" : [ {"height" : 828,"images" : [ { "motivation" : "sc:painting", "on" : "http://localhost:9090/img/canvas/canvas-1", "resource" : { "service" : { "profile" : "http://iiif.io/api/image/2/level1.json", "@context" : "http://iiif.io/api/image/2/context.json", "@id" : "http://localhost:9090/img/PalaisDuLouvre.tif?" }, "height" : 828, "width" : 4000, "@id" : "http://localhost:9090/img/PalaisDuLouvre.tif", "@type" : "dctypes:Image" }, "@type" : "oa:Annotation"} ],"label" : "p-1","width" : 4000,"@type" : "sc:Canvas","@id" : "http://localhost:9090/img/canvas/canvas-1"}, {"height" : 2723,"images" : [ { "motivation" : "sc:painting", "on" : "http://localhost:9090/img/canvas/canvas-2", "resource" : { "service" : { "profile" : "http://iiif.io/api/image/2/level1.json", "@context" : "http://iiif.io/api/image/2/context.json", "@id" : "http://localhost:9090/img/test.tif?" }, "height" : 2723, "width" : 2037, "@id" : "http://localhost:9090/img/test.tif", "@type" : "dctypes:Image" }, "@type" : "oa:Annotation"} ],"label" : "p-2","width" : 2037,"@type" : "sc:Canvas","@id" : "http://localhost:9090/img/canvas/canvas-2"} ],"label" : "Current page order","@type" : "sc:Sequence","@id" : "http://localhost:9090/img/sequence/normal"} ],"@type" : "sc:Manifest","@id" : "http://localhost:9090/img/manifest.json","@context" : "http://iiif.io/api/presentation/2/context.json"}
+```json
+{
+  "label" : "Manifest for img",
+  "sequences" : [ {
+    "canvases" : [ {
+      "height" : 828,
+      "images" : [ {
+        "motivation" : "sc:painting",
+        "on" : "http://localhost:9090/img/canvas/canvas-1",
+        "resource" : {
+          "service" : {
+            "profile" : "http://iiif.io/api/image/2/level1.json",
+            "@context" : "http://iiif.io/api/image/2/context.json",
+            "@id" : "http://localhost:9090/img/PalaisDuLouvre.tif?"
+          },
+          "height" : 828,
+          "width" : 4000,
+          "@id" : "http://localhost:9090/img/PalaisDuLouvre.tif",
+          "@type" : "dctypes:Image"
+        },
+        "@type" : "oa:Annotation"
+      } ],
+      "label" : "p-1",
+      "width" : 4000,
+      "@type" : "sc:Canvas",
+      "@id" : "http://localhost:9090/img/canvas/canvas-1"
+    }, {
+      "height" : 2723,
+      "images" : [ {
+        "motivation" : "sc:painting",
+        "on" : "http://localhost:9090/img/canvas/canvas-2",
+        "resource" : {
+          "service" : {
+            "profile" : "http://iiif.io/api/image/2/level1.json",
+            "@context" : "http://iiif.io/api/image/2/context.json",
+            "@id" : "http://localhost:9090/img/test.tif?"
+          },
+          "height" : 2723,
+          "width" : 2037,
+          "@id" : "http://localhost:9090/img/test.tif",
+          "@type" : "dctypes:Image"
+        },
+        "@type" : "oa:Annotation"
+      } ],
+      "label" : "p-2",
+      "width" : 2037,
+      "@type" : "sc:Canvas",
+      "@id" : "http://localhost:9090/img/canvas/canvas-2"
+    } ],
+    "label" : "Current page order",
+    "@type" : "sc:Sequence",
+    "@id" : "http://localhost:9090/img/sequence/normal"
+  } ],
+  "@type" : "sc:Manifest",
+  "@id" : "http://localhost:9090/img/manifest.json",
+  "@context" : "http://iiif.io/api/presentation/2/context.json"
+}
 ```
 
 As there were two TIF files in the specified directory a file with two image references (`test.tif` and `PalaisDuLouvre.tif`) has been generated. For simplicity and to make it easier to get it running,the json content was reduced to serve only the image `test.tif`. Additionally the following replacements were made:
-*The link to the manifest `http://localhost:9090/img/manifest.json` was replaced by the real link thatwas finally used: `http://localhost:9090/manifests/manifest.json`
 
-*The links to the images `http://localhost:9090/img/test.tif` have been replaced by the linkswhere the images are reachable: `http://localhost:9090/fcgi-bin/iipsrv.fcgi?IIIF=test.tif`
+ * The link to the manifest `http://localhost:9090/img/manifest.json` was replaced by the real link thatwas finally used: `http://localhost:9090/manifests/manifest.json`
 
-*In the canvas and sequence links the part `http://localhost:9090/img/` has been replaced by`http://localhost:9090/fcgi-bin/`.
-```{"label" : "Manifest for img","sequences" : [ {"canvases" : [ {"height" : 2723,"images" : [ { "motivation" : "sc:painting", "on" : "http://localhost:9090/fcgi-bin/canvas/canvas-1", "resource" : { "service" : { "profile" : "http://iiif.io/api/image/2/level1.json", "@context" : "http://iiif.io/api/image/2/context.json", "@id" : "http://localhost:9090/fcgi-bin/iipsrv.fcgi?IIIF=test.tif" }, "height" : 2723, "width" : 2037, "@id" : "http://localhost:9090/fcgi-bin/iipsrv.fcgi?IIIF=test.tif", "@type" : "dctypes:Image" }, "@type" : "oa:Annotation"} ],"label" : "p-1","width" : 2037,"@type" : "sc:Canvas","@id" : "http://localhost:9090/fcgi-bin/canvas/canvas-1"} ],"label" : "Current page order","@type" : "sc:Sequence","@id" : "http://localhost:9090/fcgi-bin/sequence/normal"} ],"@type" : "sc:Manifest","@id" : "http://localhost:9090/manifests/manifest.json","@context" : "http://iiif.io/api/presentation/2/context.json"}```
+ * The links to the images `http://localhost:9090/img/test.tif` have been replaced by the linkswhere the images are reachable: `http://localhost:9090/fcgi-bin/iipsrv.fcgi?IIIF=test.tif`
 
-This `manifest.json` was copied into the directory `C:\Apache24\htdocs\manifests`.After starting the Apache server and the Universalviewer the file `test.tif` could be watchedby openen the URL `http://localhost:4444/examples/uv/uv.html#?manifest=http://localhost:9090/manifests/manifest.json`
+ * In the canvas and sequence links the part `http://localhost:9090/img/` has been replaced by`http://localhost:9090/fcgi-bin/`.
+```json
+{
+  "label" : "Manifest for img",
+  "sequences" : [ {
+    "canvases" : [ {
+      "height" : 2723,
+      "images" : [ {
+        "motivation" : "sc:painting",
+        "on" : "http://localhost:9090/fcgi-bin/canvas/canvas-1",
+        "resource" : {
+          "service" : {
+            "profile" : "http://iiif.io/api/image/2/level1.json",
+            "@context" : "http://iiif.io/api/image/2/context.json",
+            "@id" : "http://localhost:9090/fcgi-bin/iipsrv.fcgi?IIIF=test.tif"
+          },
+          "height" : 2723,
+          "width" : 2037,
+          "@id" : "http://localhost:9090/fcgi-bin/iipsrv.fcgi?IIIF=test.tif",
+          "@type" : "dctypes:Image"
+        },
+        "@type" : "oa:Annotation"
+      } ],
+      "label" : "p-1",
+      "width" : 2037,
+      "@type" : "sc:Canvas",
+      "@id" : "http://localhost:9090/fcgi-bin/canvas/canvas-1"
+    } ],
+    "label" : "Current page order",
+    "@type" : "sc:Sequence",
+    "@id" : "http://localhost:9090/fcgi-bin/sequence/normal"
+  } ],
+  "@type" : "sc:Manifest",
+  "@id" : "http://localhost:9090/manifests/manifest.json",
+  "@context" : "http://iiif.io/api/presentation/2/context.json"
+}
+```
+
+This `manifest.json` was copied into the directory `C:\Apache24\htdocs\manifests`. After starting the Apache server and the Universalviewer the file `test.tif` could be watched by opening the URL `http://localhost:4444/examples/uv/uv.html#?manifest=http://localhost:9090/manifests/manifest.json`
 
 ## Pitfalls on the way to host the own manifest
 
