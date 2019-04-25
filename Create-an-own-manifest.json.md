@@ -145,7 +145,7 @@ To solve this I had to follow <a href="https://enable-cors.org/server_apache.htm
 ```<Directory "${SRVROOT}/htdocs">``` 
 the following line needs to be added:
 ```Header set Access-Control-Allow-Origin "*"```
-as discussed in the section [[Apache und IIPImpage Server Installation auf Windows 10]].
+as discussed in the section [[Installation of Apache and IIPImpage Server on Windows 10]].
 
 * Restart the Apache server.
 * Clear browser cache.
@@ -159,7 +159,7 @@ Then I received the error in the console:
 ```<directory "C:/Apache24/fcgi-bin">``` 
 the following line needs to be added:
 ```Header set Access-Control-Allow-Origin "*"```
-as discussed in the section [[Apache und IIPImpage Server Installation auf Windows 10]].
+as discussed in the section [[Installation of Apache and IIPImpage Server on Windows 10]].
 * Restart the Apache server.
 * Clear browser cache.
 * Open the URL `http://localhost:4444/examples/uv/uv.html#?manifest=http://localhost:9090/manifests/manifest.json`in a new browser tab.
