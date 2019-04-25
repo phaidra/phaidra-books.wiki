@@ -132,42 +132,39 @@ This `manifest.json` was copied into the directory `C:\Apache24\htdocs\manifests
 
 ## Pitfalls on the way to host the own manifest
 
-When I attempted to open the the URL`http://localhost:4444/examples/uv/uv.html#?manifest=http://localhost:9090/manifests/manifest.json`for the first time I got the error message: 
+When I attempted to open the the URL `http://localhost:4444/examples/uv/uv.html#?manifest=http://localhost:9090/manifests/manifest.json` for the first time I got the error message: 
 
 `Your log-in attempt did not appear to be successful. Please try again.`
 
 In the console of the browser there was the following error message visible:
 
-`Cross origin request blocked: The cross origin rule prohibits the reading of the external ressource http://localhost:9090/manifests/manifest.json(Reason: CORS attack failed).`
+`Cross origin request blocked: The cross origin rule prohibits the reading of the external resource http://localhost:9090/manifests/manifest.json (Reason: CORS attack failed).`
 
-To solve this I had to follow<a href="https://enable-cors.org/server_apache.html" target="_blank">this instruction</a>:
-*In the file `conf\httpd.conf` of the Apache installation underneath the line
-`&lt;Directory "${SRVROOT}/htdocs"&gt;` 
+To solve this I had to follow <a href="https://enable-cors.org/server_apache.html" target="_blank">this instruction</a>:
+ * In the file `conf\httpd.conf` of the Apache installation underneath the line 
+```<Directory "${SRVROOT}/htdocs">``` 
 the following line needs to be added:
-` Header set Access-Control-Allow-Origin "*"`
-as discussed in the section <a href="#iipimageServerInstallation">Installation von IIPImage Server</a>.
+```Header set Access-Control-Allow-Origin "*"```
+as discussed in the section [[Installation von IIPImage Server]].
 
-*Restart the Apache server.
+* Restart the Apache server.
+* Clear browser cache.
+* Open the URL `http://localhost:4444/examples/uv/uv.html#?manifest=http://localhost:9090/manifests/manifest.json`in a new browser tab.
 
-*Clear browser cache.
-
-*Open the URL `http://localhost:4444/examples/uv/uv.html#?manifest=http://localhost:9090/manifests/manifest.json`in a new browser tab.
 Then I received the error in the console:
-`Cross origin request blocked: The cross origin rule prohibits the reading of the external ressource http://localhost:9090/fcgi-bin/iipsrv.fcgi?IIIF=test.tif/info.json(Reason: CORS attack failed).`
+```Cross origin request blocked: The cross origin rule prohibits the reading of the external resource http://localhost:9090/fcgi-bin/iipsrv.fcgi?IIIF=test.tif/info.json (Reason: CORS attack failed).```
 
 
-*In the file `C:\Apache24\conf\extra\httpd-iipimage.conf` underneath the line
-`&lt;directory "C:/Apache24/fcgi-bin"&gt;` 
+* In the file `C:\Apache24\conf\extra\httpd-iipimage.conf` underneath the line
+```<directory "C:/Apache24/fcgi-bin">``` 
 the following line needs to be added:
-` Header set Access-Control-Allow-Origin "*"`
+```Header set Access-Control-Allow-Origin "*"```
 as discussed in the section <a href="#iipimageServerInstallation">Installation von IIPImage Server</a>.
+* Restart the Apache server.
+* Clear browser cache.
+* Open the URL `http://localhost:4444/examples/uv/uv.html#?manifest=http://localhost:9090/manifests/manifest.json`in a new browser tab.
 
-*Restart the Apache server.
-
-*Clear browser cache.
-
-*Open the URL `http://localhost:4444/examples/uv/uv.html#?manifest=http://localhost:9090/manifests/manifest.json`in a new browser tab.
-Then it worked!
+**Then it worked!**
 
 ***
 
