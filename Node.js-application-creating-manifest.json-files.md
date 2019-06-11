@@ -78,7 +78,13 @@ The program creates the file `manifest_book1.xml` in the directory specified by 
 
  * Docker-Image erstellen.
 
+ * Metadaten aud json hinzufuegen: Titel, Lizenz, ...(https://fedora.phaidra.univie.ac.at/fedora/objects/o:912811/methods/bdef:Book/view#)
 
+ * Doppelseitenanzeige (http://access.bl.uk/item/viewer/ark:/81055/vdc_00000004216E)
+
+ * Inhaltsverzeichnis
+
+ * Mehrschprachige oeberflaeche?
 
 ***
 
