@@ -68,23 +68,27 @@ The program creates the file `manifest_book1.xml` in the directory specified by 
 
 # Next things to realize
 
+## Phase 2
+
  * console.log in eine Datei ausgeben lassen (pro Buch eine eigene Datei)
 
  * Thumbnail-Problem: .htaccess so einstellen, dass zweites ? abgeschnitten wird (Siehe https://github.com/UniversalViewer/universalviewer/issues/537)
 
  * Einlesen von mehreren Büchern realisieren / main.js aufräumen
 
- * Finden und Markieren von Texten
-
- * Docker-Image erstellen.
-
- * Metadaten aud json hinzufuegen: Titel, Lizenz, ...(https://fedora.phaidra.univie.ac.at/fedora/objects/o:912811/methods/bdef:Book/view#)
+ * Metadaten auf json hinzufuegen: Titel, Lizenz, ...(https://fedora.phaidra.univie.ac.at/fedora/objects/o:912811/methods/bdef:Book/view#)
 
  * Doppelseitenanzeige (http://access.bl.uk/item/viewer/ark:/81055/vdc_00000004216E)
 
  * Inhaltsverzeichnis
 
  * Mehrschprachige oeberflaeche?
+
+## Phase 3
+
+ * Docker-Image erstellen?
+
+ * Finden und Markieren von Texten
 
 ***
 
