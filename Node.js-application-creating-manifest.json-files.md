@@ -5,13 +5,13 @@ Back to [[Home]].
 # Preconditions
 
  
-* The Apache server and the IIPImage server needs to be setup as outlined <a href="../../knowledgebase/universalViewer_en.html#installIIPImageServer" target="_blank">here</a>. 
+* The Apache server and the IIPImage server needs to be setup as outlined on the pages [[Installation of Apache and IIPImpage Server on Windows 10]] and [[Host an image on IIPImage server]]. 
  
-* The Universalviewer needs to be setup as outlined <a href="../../knowledgebase/universalViewer_en.html#installUv" target="_blank">here</a>. 
+* The Universalviewer needs to be setup as outlined on the page [[Installation of Universalviewer]]. 
  
-* Beside the installation of Node.js also the module `xml2js` needs to be installed as outlined <a href="../../knowledgebase/nodeJs_en.html#parseModifyXml" target="_blank">here</a>. 
+* Beside the installation of Node.js also the module `xml2js` needs to be installed as outlined on the page [[A webpage that saves XML files]]. 
  
-* The images of the book pages have to be distributed to the image folder on the Apache server. The images must be in a folder that is named as the book and need to have the file type extension .tif. (An example will be given <a href="#example">below</a>.) 
+* The images of the book pages have to be distributed to the image folder on the Apache server. The images must be in a folder that is named as the book and need to have the file type extension .tif. (An example will be given below.) 
  (For this path where all the images are stored the Apache configuration `Header set Access-Control-Allow-Origin "*"` must be set, otherwise a cross origin request from the Universalviewer might get blocked.) 
  
 * The book data has to be exported as xml into a folder where the application can pick it up. For each book a separate folder has to be generated. In this folder the following xml files have to be placed:  
