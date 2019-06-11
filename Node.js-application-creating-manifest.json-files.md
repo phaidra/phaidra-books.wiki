@@ -17,7 +17,7 @@ Back to [[Home]].
 * The book data has to be exported as xml into a folder where the application can pick it up. For each book a separate folder has to be generated. In this folder the following xml files have to be placed:  
 * `bookstructure.xml`: Contains `book:page` elements for each page of the book holding the attributes `filename` and `abspagenum`. 
  
-* For each page there should be an xml file with a file name of the format `XXXXXXXXX_&lt;abspagenum&gt;.xml`, where `XXXXXXXXX` is an arbitrary alphanumerical value and where `&lt;abspagenum&gt;` must be a numerical value that can contain leading zeroes, but which must be convertable into an integer matching the `abspagenum` of the image file in the `bookstructure.xml`. 
+* For each page there should be an xml file with a file name of the format `XXXXXXXXX_<abspagenum>.xml`, where `XXXXXXXXX` is an arbitrary alphanumerical value and where `<abspagenum>` must be a numerical value that can contain leading zeroes, but which must be convertable into an integer matching the `abspagenum` of the image file in the `bookstructure.xml`. 
   
  
 * Finally the program files have to be placed in a folder. 
