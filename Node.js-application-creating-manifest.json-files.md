@@ -64,7 +64,19 @@ To make the process and the program work the following preconditions must be ful
  
 * In the folder book folder where the `bookstructure.xml` is stored, also the files `XXXXXXXXX_000000001.xml`, `XXXXXXXXX_000000002.xml` and `XXXXXXXXX_000000003.xml` must be stored, which specify more information. 
 The program creates the file `manifest_book1.xml` in the directory specified by the`manifestPath` configuration.
+
+
 # Next things to realize
+
+ * console.log in eine Datei ausgeben lassen (pro Buch eine eigene Datei)
+
+ * Thumbnail-Problem: .htaccess so einstellen, dass zweites ? abgeschnitten wird (Siehe https://github.com/UniversalViewer/universalviewer/issues/537)
+
+ * Einlesen von mehreren Büchern realisieren / main.js aufräumen
+
+ * Finden und Markieren von Texten
+
+ * Docker-Image erstellen.
 
 
 
