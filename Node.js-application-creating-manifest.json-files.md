@@ -42,7 +42,7 @@ When the preconditions are given and the configuration has been done, the progra
 For each folder in the directory specified by the `bookPath` configuration thefollowing steps are done: 
 * The folder name is taken as book name. 
  
-* A manifest with the filename `manifest_&lt;book name&gt;.json` is created and stored in the directory specified by the `manifestPath` configuration. 
+* A manifest with the filename `manifest_<book name>.json` is created and stored in the directory specified by the `manifestPath` configuration. 
  
 * All images that are listed in the `bookstructure.xml` are added to the manifest. 
 # An example
