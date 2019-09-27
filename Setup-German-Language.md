@@ -91,6 +91,19 @@ The functionality of the program is as follows:
   * File is saved as German version in the `target` folder.
 
 
+## Removing unsupported languages
+
+To have the German language selectable in the settings for all supported languages, the German entry for the locales must be available in all `*.config.json` property files.
+
+But as I can only support the English and the German language, I removed all other languages by proceeding according to the following steps:
+
+ * I created a folder `unsupportedLanguages` in the `lib` folder and moved all `*.config.json` files except those that are ending with `*.en-GB.config.json` and `*.ge-GE.config.json` into this folder.
+ * Then I modified the `locales` section in all remaining property files in the `lib` folder to look like this:
+
+```json	
+"locales":[{"name":"en-GB","label":"English (GB)"},{"name":"ge-GE","label":"Deutsch"}]
+```
+
 ***
 
 Back to [[Home]].
