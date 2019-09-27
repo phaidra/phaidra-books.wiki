@@ -12,6 +12,7 @@
 * [[Host an image on IIPImage server]]
 * [[Installation of Universalviewer]]
 * [[Create an own manifest.json]]
+* [[Setup German Language]]
 
 # Node.js (English)
 
