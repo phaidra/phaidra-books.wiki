@@ -79,6 +79,18 @@ I also wrote a program to create those files automatically from the English base
  * **run.bat**: Script to run the program.
 
 
+The functionality of the program is as follows:
+
+ * The translation table (`TranslationTable.csv`) is read.
+ * The following steps are performed for each English label source file:
+  * File is loaded from the `source` folder.
+  * Labels are replaced - Three steps for each entry of the translation table:
+    * Find the parent.
+    * Find the property in the parent.
+    * Set the German label for this property in that parent.
+  * File is saved as German version in the `target` folder.
+
+
 ***
 
 Back to [[Home]].
