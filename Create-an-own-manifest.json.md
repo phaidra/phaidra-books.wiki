@@ -177,7 +177,13 @@ To show the icons `Single page view` and `Two page view` in the right upper corn
 The following json snippet shows an example. 
 
 ```json
- ... "sequences": [ { "label": "Current page order", "@type": "sc:Sequence", "@id": "http://localhost:9090/fcgi-bin/sequence/normal", "viewingHint": "paged", ... 
+... 
+  "sequences": [ {
+        "label": "Current page order",
+        "@type": "sc:Sequence",
+        "@id": "http://localhost:9090/fcgi-bin/sequence/normal",
+        "viewingHint": "paged",
+... 
 ```
 
 
