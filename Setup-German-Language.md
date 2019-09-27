@@ -61,10 +61,10 @@ I also wrote a program to create those files automatically from the English base
  * **TranslationTable.csv**: This file can be maintained in Microsoft Excel or Libre Office Calc (TranslationTable.ods), but must be saved in the CSV format (TranslationTable.csv) so that the program can work with it. It contains the German labels that should be used.
 
     In more detail it contains four columns:
-   * Parent: The parent element, in which the label is used. (Mostly panels.)
-        * Property: The property for which the label is defined. Please pay attention that the same property can appear several times, but only once under the same parent.
-        * English: The English label for the property that I found in the file uv-seadragon-extension.en-GB.config.json.
-        * German: The German label that should be applied for this property. **This is also the only column that should be edited!**
+   * `Parent`: The parent element, in which the label is used. (Mostly panels.)
+   * `Property`: The property for which the label is defined. Please pay attention that the same property can appear several times, but only once under the same parent.
+   * `English`: The English label for the property that I found in the file uv-seadragon-extension.en-GB.config.json.
+   * `German`: The German label that should be applied for this property. **This is also the only column that should be edited!**
     
  * **The folder `source`**: The folder should contain all English configuration files (`*.en-GB.config.json` files) that can be found in the lib folder of the UniversalViewer installation.
     
