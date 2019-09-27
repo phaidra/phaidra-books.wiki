@@ -166,6 +166,22 @@ as discussed in the section [[Installation of Apache and IIPImpage Server on Win
 
 **Then it worked!**
 
+#Further features
+
+To show the icons `Single page view` and `Two page view` in the right upper corner beside the `Gallery` the property `"viewingHint":	"paged"` has to be added to the sequence object. 
+
+**TODO: INSERT IMAGE**
+
+**Picture 1:** icons `Single page view` and `Two page view` 
+
+The following json snippet shows an example. 
+
+```json
+ ... "sequences": [ { "label": "Current page order", "@type": "sc:Sequence", "@id": "http://localhost:9090/fcgi-bin/sequence/normal", "viewingHint": "paged", ... 
+```
+
+
+
 ***
 
 Back to [[Home]].
