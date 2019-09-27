@@ -31,6 +31,56 @@ In those files there are sections for the locales with the following content:
 "locales":[{"name":"cy-GB","label":"Cymraeg"},{"name":"en-GB","label":"English (GB)"},{"name":"fr-FR","label":"Français (FR)"},{"name":"sv-SE","label":"Svenska"}]
 ```
 
+In those sections I added the following locale for German: 
+```json
+{"name":"ge-GE","label":"Deutsch"}
+```
+
+Finally those sections looked like this: 
+```json
+"locales":[{"name":"ge-GE","label":"Deutsch"}, {"name":"cy-GB","label":"Cymraeg"},{"name":"en-GB","label":"English (GB)"},{"name":"fr-FR","label":"Français (FR)"},{"name":"sv-SE","label":"Svenska"}]
+```
+After restarting the UniversalViewer and clearing the cache of the browser the German language was available in the settings dialog. 
+
+## Defining the German labels
+
+For the support of the German labels the following files must be available in the lib folder of the UniversalViewer installation:
+
+ * `uv-av-extension.ge-GE.config.json`
+ * `uv-default-extension.ge-GE.config.json`
+ * `uv-mediaelement-extension.ge-GE.config.json`
+ * `uv-pdf-extension.ge-GE.config.json`
+ * `uv-seadragon-extension.ge-GE.config.json`
+ * `uv-virtex-extension.ge-GE.config.json`
+
+The files I created for my installation can be downloaded here (**TODO**).
+
+I also wrote a program to create those files automatically from the English base files. The program can be downloaded here ane consists of the following components: 
+
+
+ * **TranslationTable.csv**
+    This file can be maintained in Microsoft Excel or Libre Office Calc (TranslationTable.ods), but must be saved in the CSV format (TranslationTable.csv) so that the program can work with it. It contains the German labels that should be used.
+
+    In more detail it contains four columns:
+        Parent: The parent element, in which the label is used. (Mostly panels.)
+        Property: The property for which the label is defined. Please pay attention that the same property can appear several times, but only once under the same parent.
+        English: The English label for the property that I found in the file uv-seadragon-extension.en-GB.config.json.
+        German: The German label that should be applied for this property.
+        This is also the only column that should be edited!
+    
+ * **The folder `source`**: The folder should contain all English configuration files (`*.en-GB.config.json` files) that can be found in the lib folder of the UniversalViewer installation.
+    
+ * **The folder `target`**:  In this folder the German label files (`*.ge-GE.config.json` files) are saved by the program.
+    
+ * **The folder `src`**: The Java source code files.
+    
+ * **The folder `build`**: The Java class files.
+    
+ * **build.bat**: Script to compile the program.
+   
+ * **run.bat**: Script to run the program.
+
+
 ***
 
 Back to [[Home]].
