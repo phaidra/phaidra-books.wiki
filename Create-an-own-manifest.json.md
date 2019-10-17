@@ -168,6 +168,8 @@ as discussed in the section [[Installation of Apache and IIPImpage Server on Win
 
 ## Further features
 
+**Single page and two page view**
+
 To show the icons `Single page view` and `Two page view` in the right upper corner beside the `Gallery` the property `"viewingHint":	"paged"` has to be added to the `sequence` object. 
 
 **TODO: INSERT IMAGE**
@@ -186,7 +188,39 @@ The following json snippet shows an example.
 ... 
 ```
 
+**Further downloads**
 
+In the lower left corner of the Universalviewer page there is a download symbol that allows the Download of the current page in the JPG format.
+
+To specify alternative Download options the property `rendering` has to be added to the `sequence` object. The following code shows an example. 
+
+```json
+...
+"sequences": [ {
+    "label": "Current page order",
+    "@type": "sc:Sequence",
+    "@id": "http://localhost:9090/fcgi-bin/sequence/normal",
+    "rendering": [
+      {
+        "@id": "http://my.pdf.link",
+        "format": "application/pdf",
+        "label": "Download as PDF"
+      },
+      {
+        "@id": "http://my.txt.link",
+        "format": "text/plain",
+        "label": "Download raw text"
+      }
+    ],
+    "viewingHint": "paged",
+    ...
+```
+
+In this example `http://my.pdf.link` represents a link to a PDF download for the book and `http://my.txt.link` represents a link to a text file. Adding this to the `sequence` objects leads to the the following download view. 
+
+**TODO: INSERT IMAGE**
+
+**Picture 2:** Alternative Downloads in the Download dialog 
 
 ***
 
