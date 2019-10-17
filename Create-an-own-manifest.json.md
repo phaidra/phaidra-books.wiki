@@ -175,6 +175,7 @@ To show the icons `Single page view` and `Two page view` in the right upper corn
 
 
 ![Icons single page view and two page view](https://wanderinformatiker.at/knowledgebase/img/universalviewer/twoPageView.png)
+
 **Picture 1:** icons `Single page view` and `Two page view` 
 
 The following json snippet shows an example. 
@@ -219,8 +220,9 @@ To specify alternative Download options the property `rendering` has to be added
 
 In this example `http://my.pdf.link` represents a link to a PDF download for the book and `http://my.txt.link` represents a link to a text file. Adding this to the `sequence` objects leads to the the following download view. 
 
+![Alternative Downloads in the Download dialog ](https://wanderinformatiker.at/knowledgebase/img/universalviewer/download.png)
 
-**Picture 2:** ![Alternative Downloads in the Download dialog ](https://wanderinformatiker.at/knowledgebase/img/universalviewer/download.png)
+**Picture 2:** Alternative Downloads in the Download dialog
 
 ### Filling the "more information" panel
 
@@ -269,6 +271,7 @@ The following code snippet shows an example:
 This example renders as follows in the "more information" panel: 
 
 ![A filled more information panel  ](https://wanderinformatiker.at/knowledgebase/img/universalviewer/moreInformation.png)
+
 **Picture 3:** A filled "more information" panel  
 
 ### The license of the shown content
@@ -291,6 +294,7 @@ The following code snippet shows an example:
 Finally a picture how this `license` property renders in the "more information" panel. 
 
 ![The license section in the more information panel](https://wanderinformatiker.at/knowledgebase/img/universalviewer/license.png)
+
 **Picture 4:** The license section in the "more information" panel  
 
 ### Copyright information
@@ -308,6 +312,7 @@ The following code snippet shows an example:
 ```
 
 ![The attribution popup and the attriution section in the more information panel](https://wanderinformatiker.at/knowledgebase/img/universalviewer/attribution.png)
+
 **Picture 5:** The attribution popup and the attriution section in the "more information" panel 
 
 
@@ -327,6 +332,7 @@ To integrate this small image in the "more information" panel a `logo` property 
 ```
 
 ![The logo in the more information panel ](https://wanderinformatiker.at/knowledgebase/img/universalviewer/logo.png)
+
 **Picture 6:** The logo in the "more information" panel
 
 
