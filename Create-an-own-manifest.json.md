@@ -272,20 +272,58 @@ This example renders as follows in the "more information" panel:
 
 **Picture 3:** A filled "more information" panel  
 
+### The license of the shown content
+
+It is possible to link a license for the shown content at the bottom of the "more information" panel. To achieve this a `license` property has to be set in the root of the manifest. The value of this property is immediately rendered as link, so it is necessary to specify a valid link to a license.
+
+The following code snippet shows an example: 
+
+```json
+...
+"label": "Beitrag zur deutschen Mythologie und Sittenkunde aus dem Volksleben der Deutschen in Ungern",
+"@type": "sc:Manifest",
+"@id": "http://localhost:9090/manifests/manifest_AHB-01-AC15148377-0.json",
+"@context": "http://iiif.io/api/presentation/2/context.json",
+"license": "https://creativecommons.org/licenses/by-nc/4.0/",
+"metadata":
+  ...
+```
+
+Finally a picture how this `license` property renders in the "more information" panel. 
+
 **TODO: INSERT IMAGE**
 
 **Picture 4:** The license section in the "more information" panel  
+
+### Copyright information
+
+
+```json
+
+```
 
 **TODO: INSERT IMAGE**
 
 **Picture 5:** The attribution popup and the attriution section in the "more information" panel 
 
 
+### Logo image
+
+
+```json
+
+```
 
 **TODO: INSERT IMAGE**
 
 **Picture 6:** The logo in the "more information" panel 
 
+
+Table of contents
+
+```json
+
+```
 
 **TODO: INSERT IMAGE**
 
