@@ -297,9 +297,16 @@ Finally a picture how this `license` property renders in the "more information" 
 
 ### Copyright information
 
+It is possible to show copyright information in the "more information" panel as well as in an initial popup window when opening the resource. This popup window can be closed. To achieve this a `attribution` property has to be set in the root of the manifest.
+
+The following code snippet shows an example: 
 
 ```json
-
+...
+"license": "https://creativecommons.org/licenses/by-nc/4.0/",
+"attribution": "My copyright text",
+"metadata": [
+  ...
 ```
 
 **TODO: INSERT IMAGE**
@@ -309,9 +316,17 @@ Finally a picture how this `license` property renders in the "more information" 
 
 ### Logo image
 
+It is possible to specify a logo image that should be referenced with the resource. This might also be a logo representing the organization that is responsible for the shown content. It is recommended that the logo image is also hosted on an IIIF Server to provide operations like resizing, but it is also possible to use a link to a static image.
+
+To integrate this small image in the "more information" panel a `logo` property has to be set in the root of the manifest. The following code snippet shows an example: 
 
 ```json
-
+...
+"license": "Lizenz Information: CC BY-NC 2.0 AT - Creative Commons Namensnennung - Keine kommerzielle Nutzung 2.0 Österreich",
+"logo": "http://localhost:9090/favicon.png",
+"attribution": "My copyright text",
+"metadata": [
+ ...
 ```
 
 **TODO: INSERT IMAGE**
@@ -321,8 +336,37 @@ Finally a picture how this `license` property renders in the "more information" 
 
 Table of contents
 
-```json
+It is possible to introduce an index tab in the content panel, which represents the table of contents. Each entry is a link to the page of the book that represents the start of the chapter. The thumbnails of the book pages are still available in a separate thumbnail tab.
 
+To achieve this a `structures` array has to be introduced. Each entry represents an entry in the table of contents. It consists of an unique `id`, the `type`, a `label` (ie. the text of the table of content entry) and the link to the `canvas` object that represents the first page.
+
+The following snippet shows an example, which finally renders as shown in picture 7. 
+
+```json
+...
+"sequences": [
+...
+],
+"structures": [
+    {
+      "@id": "http://localhost:9090/fcgi-bin/range/r-0",
+      "@type": "sc:Range",
+      "label": "Buchdeckel vorne.",
+      "canvases": [
+        "http://localhost:9090/fcgi-bin/canvas/canvas-1"
+      ]
+    },
+    {
+      "@id": "http://localhost:9090/fcgi-bin/range/r-1",
+      "@type": "sc:Range",
+      "label": "Beitrag zur deutschen Mythologie und Sittenkunde. Aus dem Volksleben der Deutschen in Ungern. Mitgeteilt durch K.J. Schröer.",
+      "canvases": [
+        "http://localhost:9090/fcgi-bin/canvas/canvas-3"
+      ]
+    },
+    ...
+  ]
+ ...
 ```
 
 **TODO: INSERT IMAGE**
