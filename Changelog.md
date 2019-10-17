@@ -1,6 +1,11 @@
 Back to [[Home]].
 
 ***
+
+ * 2019.10.16:
+   * Completed documentation: [[Setup German Language]]
+   * Completed documentation: [[Create an own manifest.json]]
+
  * 2019.04.25: 
    * Created documentation: [[Create an own manifest.json]]
 
