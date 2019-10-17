@@ -53,7 +53,7 @@ For the support of the German labels the following files must be available in th
  * `uv-seadragon-extension.ge-GE.config.json`
  * `uv-virtex-extension.ge-GE.config.json`
 
-The files I created for my installation can be downloaded here (**TODO**).
+The files I created for my installation can be downloaded here: https://github.com/phaidra/phaidra-books/tree/master/UniversalViewerLabels/target
 
 I also wrote a program to create those files automatically from the English base files. The program can be downloaded here ane consists of the following components: 
 
