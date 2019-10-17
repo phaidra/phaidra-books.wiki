@@ -222,6 +222,75 @@ In this example `http://my.pdf.link` represents a link to a PDF download for the
 
 **Picture 2:** Alternative Downloads in the Download dialog 
 
+**Filling the "more information" panel**
+
+On the right side of the Universalviewer page there is a panel with the title "more information", which can be expanded and collapsed.
+
+To fill this panel with data a `metadata` property has to be added to the root of the manifest. This `metadata` property is an array containing objects with a `label` and a `value` property. The `label` is represented as heading and the `value` as paragraph below this heading. The `value` section may contain some HTML markup. For example links (`<a href=''>`) and line breaks (`<br/>`) are interpreted. Markups for lists (`<ul>`, `<li>`) were shown as text.
+
+The following code snippet shows an example: 
+
+```json
+  ...
+"label": "Beitrag zur deutschen Mythologie und Sittenkunde aus dem Volksleben der Deutschen in Ungern",
+"@type": "sc:Manifest",
+"@id": "http://localhost:9090/manifests/manifest_AHB-01-AC15148377-0.json",
+"@context": "http://iiif.io/api/presentation/2/context.json",
+"metadata": [
+  {
+    "label": "Title",
+    "value": "Beitrag zur deutschen Mythologie und Sittenkunde aus dem Volksleben der Deutschen in Ungern"
+  },
+  {
+    "label": "Further information",
+    "value": "als Aufmunterung zu größeren Sammlungen in den deutschen Gegenden Ungerns. Presburg, Wigand in Comm. 1855. 40 S. bibliografische Angaben"
+  },
+  {
+    "label": "Author(s)",
+    "value": "Unknown author"
+  },
+  {
+    "label": "Publication date",
+    "value": "1980"
+  },
+  {
+    "label": "Permalink zum Buch",
+    "value": "<a href="http://phaidra.univie.ac.at/o:912811">http://phaidra.univie.ac.at/o:912811</a>"
+  },
+  {
+    "label": "Permalink zur aktuellen Seite",
+    "value": "<a href="http://phaidra.univie.ac.at/o:912812">http://phaidra.univie.ac.at/o:912812</a>"
+  }
+],
+"sequences": [
+  ...
+```
+
+This example renders as follows in the "more information" panel: 
+
+**TODO: INSERT IMAGE**
+
+**Picture 3:** A filled "more information" panel  
+
+**TODO: INSERT IMAGE**
+
+**Picture 4:** The license section in the "more information" panel  
+
+**TODO: INSERT IMAGE**
+
+**Picture 5:** The attribution popup and the attriution section in the "more information" panel 
+
+
+
+**TODO: INSERT IMAGE**
+
+**Picture 6:** The logo in the "more information" panel 
+
+
+**TODO: INSERT IMAGE**
+
+**Picture 7:** The table of context as index tab in the content panel  
+
 ***
 
 Back to [[Home]].
