@@ -55,7 +55,7 @@ For the support of the German labels the following files must be available in th
 
 The files I created for my installation can be downloaded here: https://github.com/phaidra/phaidra-books/tree/master/UniversalViewerLabels/target
 
-I also wrote a program to create those files automatically from the English base files. The program can be downloaded here ane consists of the following components: 
+I also wrote a program to create those files automatically from the English base files. The program (https://github.com/phaidra/phaidra-books/tree/master/UniversalViewerLabels/) consists of the following components: 
 
 
  * **TranslationTable.csv**: This file can be maintained in Microsoft Excel or Libre Office Calc (TranslationTable.ods), but must be saved in the CSV format (TranslationTable.csv) so that the program can work with it. It contains the German labels that should be used.
