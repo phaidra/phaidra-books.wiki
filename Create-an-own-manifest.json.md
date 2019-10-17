@@ -172,8 +172,9 @@ as discussed in the section [[Installation of Apache and IIPImpage Server on Win
 
 To show the icons `Single page view` and `Two page view` in the right upper corner beside the `Gallery` the property `"viewingHint":	"paged"` has to be added to the `sequence` object. 
 
-**TODO: INSERT IMAGE**
 
+
+![Icons single page view and two page view](file:///C:/proggen/juergen/knowledgebase/img/universalviewer/twoPageView.png)
 **Picture 1:** icons `Single page view` and `Two page view` 
 
 The following json snippet shows an example. 
@@ -218,9 +219,8 @@ To specify alternative Download options the property `rendering` has to be added
 
 In this example `http://my.pdf.link` represents a link to a PDF download for the book and `http://my.txt.link` represents a link to a text file. Adding this to the `sequence` objects leads to the the following download view. 
 
-**TODO: INSERT IMAGE**
 
-**Picture 2:** Alternative Downloads in the Download dialog 
+**Picture 2:** ![Alternative Downloads in the Download dialog ](file:///C:/proggen/juergen/knowledgebase/img/universalviewer/download.png)
 
 ### Filling the "more information" panel
 
@@ -268,8 +268,7 @@ The following code snippet shows an example:
 
 This example renders as follows in the "more information" panel: 
 
-**TODO: INSERT IMAGE**
-
+![A filled more information panel  ](file:///C:/proggen/juergen/knowledgebase/img/universalviewer/moreInformation.png)
 **Picture 3:** A filled "more information" panel  
 
 ### The license of the shown content
@@ -291,8 +290,7 @@ The following code snippet shows an example:
 
 Finally a picture how this `license` property renders in the "more information" panel. 
 
-**TODO: INSERT IMAGE**
-
+![The license section in the more information panel](file:///C:/proggen/juergen/knowledgebase/img/universalviewer/license.png)
 **Picture 4:** The license section in the "more information" panel  
 
 ### Copyright information
@@ -309,8 +307,7 @@ The following code snippet shows an example:
   ...
 ```
 
-**TODO: INSERT IMAGE**
-
+![The attribution popup and the attriution section in the more information panel](file:///C:/proggen/juergen/knowledgebase/img/universalviewer/attribution.png)
 **Picture 5:** The attribution popup and the attriution section in the "more information" panel 
 
 
@@ -329,9 +326,8 @@ To integrate this small image in the "more information" panel a `logo` property 
  ...
 ```
 
-**TODO: INSERT IMAGE**
-
-**Picture 6:** The logo in the "more information" panel 
+![The logo in the more information panel ](file:///C:/proggen/juergen/knowledgebase/img/universalviewer/logo.png)
+**Picture 6:** The logo in the "more information" panel
 
 
 Table of contents
@@ -369,7 +365,7 @@ The following snippet shows an example, which finally renders as shown in pictur
  ...
 ```
 
-**TODO: INSERT IMAGE**
+![The table of context as index tab in the content panel  ](file:///C:/proggen/juergen/knowledgebase/img/universalviewer/tableOfContents.png)
 
 **Picture 7:** The table of context as index tab in the content panel  
 
