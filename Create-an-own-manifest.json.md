@@ -168,7 +168,7 @@ as discussed in the section [[Installation of Apache and IIPImpage Server on Win
 
 ## Further features
 
-**Single page and two page view**
+### Single page and two page view
 
 To show the icons `Single page view` and `Two page view` in the right upper corner beside the `Gallery` the property `"viewingHint":	"paged"` has to be added to the `sequence` object. 
 
@@ -188,7 +188,7 @@ The following json snippet shows an example.
 ... 
 ```
 
-**Further downloads**
+### Further downloads
 
 In the lower left corner of the Universalviewer page there is a download symbol that allows the Download of the current page in the JPG format.
 
@@ -222,7 +222,7 @@ In this example `http://my.pdf.link` represents a link to a PDF download for the
 
 **Picture 2:** Alternative Downloads in the Download dialog 
 
-**Filling the "more information" panel**
+### Filling the "more information" panel
 
 On the right side of the Universalviewer page there is a panel with the title "more information", which can be expanded and collapsed.
 
