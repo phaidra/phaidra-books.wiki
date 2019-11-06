@@ -25,5 +25,24 @@ In the ongoing discussion [a feature](https://github.com/UniversalViewer/univers
 
 The solution in detail means that all config files have to be edited, so that the section 
 
+```json
+"thumbsCacheInvalidation":{"enabled":true,"paramType":"?"}
+```
+ is changed to
+
+```json
+"thumbsCacheInvalidation":{"enabled":false,"paramType":"?"}
+```
+
+As outlined in the section [[Setup German Language]] the following config files must be modified for each language: 
+
+ * `uv-av-extension.<language>.config.json`
+ * `uv-default-extension.<language>.config.json`
+ * `uv-mediaelement-extension.<language>.config.json`
+ * `uv-pdf-extension.<language>.config.json`
+ * `uv-seadragon-extension.<language>.config.json`
+ * `uv-virtex-extension.<language>.config.json`
+
+
 ***
 Back to [[Home]].
