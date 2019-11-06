@@ -13,6 +13,7 @@
 * [[Installation of Universalviewer]]
 * [[Create an own manifest.json]]
 * [[Setup German Language]]
+* [[Thumbnails are not shown]]
 
 # Node.js (English)
 
