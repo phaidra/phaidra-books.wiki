@@ -20,3 +20,7 @@
  * [[Setting up a simple Node.js application]]
  * [[A webpage that saves XML files]]
  * [[Node.js application creating manifest.json files]]
+
+# Future work
+
+ * [[OCR search]]
